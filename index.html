@@ -165,6 +165,7 @@ dialog::backdrop{background:#0b0f17b3}
 [dir=ltr] .ph .prev{right:auto;left:8px}[dir=ltr] .ph .next{left:auto;right:8px}
 [dir=ltr] .x{left:auto;right:10px}
 @media(max-width:980px){[dir=ltr] .side{inset:0 0 0 auto;transform:translateX(105%)}[dir=ltr] .side.open{transform:none}}
+.top nav a{white-space:nowrap}@media(max-width:560px){.top .cta{display:none}.top .wrap{gap:10px}}
 .lang{display:flex;border:1px solid #ffffff2a;border-radius:10px;overflow:hidden;flex:none}
 .lang button{border:0;background:transparent;color:#c9cfd9;padding:0 10px;height:38px;cursor:pointer;font-weight:600;font-size:13.5px}
 .lang button[aria-pressed=true]{background:#fff;color:#0b0f17}
@@ -227,8 +228,7 @@ dialog::backdrop{background:#0b0f17b3}
 </div></section>
 <footer><div class="wrap"><div><a class="logo" href="#">CarHub <b>Korea</b></a><p data-t="foot"></p></div><div id="upd"></div></div></footer>
 <dialog id="dlg"><div class="md"><div class="mg"><button class="x" id="dx">✕</button><img class="big" id="dImg" alt=""><div class="th" id="dTh"></div></div><div class="mi" id="dInfo"></div></div></dialog>
-<script src="i18n.js"></script>
-<script src="data.js"></script>
+<script>{const v=Math.floor(Date.now()/600000);document.write('<script src="i18n.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script>')}</script>
 <script>
 {
 const D=window.CARHUB_DATA||{cars:[]},DI=window.CH_DICT,UI=window.CH_UI;
