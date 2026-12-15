@@ -1,0 +1,12 @@
+name: Probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U='https://api.encar.com/search/car/list/general?count=true&q=(And.Hidden.N._.(C.CarType.Y._.Manufacturer.%ED%98%84%EB%8C%80.))&sr=%7CModifiedDate%7C0%7C2'
+          curl -sS -m 20 -o /tmp/o -w "code=%{http_code}\n" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" -H "Referer: https://www.encar.com/" "$U" || echo CURLFAIL
+          head -c 300 /tmp/o || true
+          curl -sS -m 20 -o /dev/null -w "www=%{http_code}\n" https://www.encar.com/ || echo WWWFAIL
+          curl -sS -m 20 -o /dev/null -w "img=%{http_code}\n" https://ci.encar.com/carpicture04/pic4324/43246822_001.jpg || echo IMGFAIL
