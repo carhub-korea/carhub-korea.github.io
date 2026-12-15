@@ -6,7 +6,8 @@
 <title>CarHub Korea | عربيات مستعملة من كوريا</title>
 <meta name="description" content="CarHub Korea بيجمعلك إعلانات العربيات المستعملة من أكبر مواقع البيع في كوريا في مكان واحد، بالصور والأسعار ولينك الإعلان الأصلي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("ch-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--ink:#0e1116;--ink2:#3b4350;--mute:#6b7380;--line:#e6e8ec;--bg:#f6f7f9;--card:#fff;--soft:#f3f4f6;--chipA:#e9ecf1;--red:#d7263d;--redD:#b01d31;--dark:#0b0f17;--r:14px;color-scheme:light}
 :root[data-theme=dark]{--ink:#eef1f6;--ink2:#c2c9d4;--mute:#8d96a5;--line:#252c38;--bg:#0b0f17;--card:#121824;--soft:#1a2130;--chipA:#1f2735;--dark:#06080d;color-scheme:dark}
@@ -20,10 +21,6 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
-<body>
-
-<script>try{const t=localStorage.getItem("ch-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 .top{position:sticky;top:0;z-index:30;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff14}
 .top .wrap{display:flex;align-items:center;gap:20px;height:64px}
@@ -38,12 +35,6 @@ button,select,input{font:inherit;color:inherit}
 :root[data-theme=dark] .sun{display:none}:root:not([data-theme=dark]) .moon{display:none}
 @media(max-width:760px){.top nav a:not(.cta){display:none}}
 </style>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><path d="M1 17a16 16 0 0 1 32 0a8 8 0 0 1-16 0a8 8 0 0 0-16 0z" fill="#d7263d"/><path d="M33 17a16 16 0 0 1-32 0a8 8 0 0 1 16 0a8 8 0 0 0 16 0z" fill="#1d4ed8"/></svg>CarHub <b>Korea</b></a>
-  <nav><a href="#brands">هيونداي وكيا</a><a href="#how">إزاي تشتري</a><a href="#faq">أسئلة شائعة</a><a class="cta" href="#results">تصفّح العربيات</a></nav>
-  <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي والنهاري"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
-</div></header>
-
 <style>
 .hero{position:relative;color:#fff;background:var(--dark);overflow:hidden}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 60%;opacity:.55;transform:scale(1.03)}
@@ -63,22 +54,6 @@ button,select,input{font:inherit;color:inherit}
 .kpis strong{display:block;font:800 28px Cairo,sans-serif;color:#fff}
 @media(max-width:760px){.search{grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}.search button{grid-column:1/-1}.hero .wrap{padding-block:48px 40px}}
 </style>
-<section class="hero">
-  <div class="hero-bg" id="heroBg"></div>
-  <div class="wrap">
-    <span class="eyebrow"><i></i><span id="updEye">بيتحدّث تلقائياً كل ساعتين</span></span>
-    <h1>هيونداي وكيا <span>من كوريا</span>، بكل التفاصيل قدامك</h1>
-    <p>أحدث إعلانات هيونداي وكيا المستعملة في كوريا، بالصور الحقيقية والأسعار ولينك الإعلان الأصلي، في مكان واحد وبالعربي.</p>
-    <form class="search" id="heroSearch">
-      <input id="hq" type="search" placeholder="اكتب الموديل… مثلاً: سانتافي، GV80، كرنفال" aria-label="بحث">
-      <select id="hb" aria-label="الماركة"><option value="">هيونداي وكيا</option></select>
-      <select id="hp" aria-label="الميزانية"><option value="">أي ميزانية</option><option value="1000">حتى 10 مليون وون</option><option value="2000">حتى 20 مليون</option><option value="3000">حتى 30 مليون</option><option value="5000">حتى 50 مليون</option><option value="8000">حتى 80 مليون</option></select>
-      <button type="submit">ابحث</button>
-    </form>
-    <div class="kpis"><div><strong id="kCount">—</strong>عربية معروضة</div><div><strong id="kH">—</strong>هيونداي</div><div><strong id="kK">—</strong>كيا</div><div><strong id="kMin">—</strong>أقل سعر (مليون وون)</div></div>
-  </div>
-</section>
-
 <style>
 .brands{background:var(--card);border-bottom:1px solid var(--line)}
 .tabsw{padding-block:18px 14px}
@@ -95,8 +70,6 @@ button,select,input{font:inherit;color:inherit}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip[aria-pressed=true] small{color:inherit;opacity:.7}
 </style>
-<section class="brands" id="brands" aria-label="الماركات"><div class="wrap tabsw"><div class="tabs" id="tabs" role="tablist"></div><div class="models" id="brandChips"></div></div></section>
-
 <style>
 .main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;padding-block:28px 60px}
 .side{position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;max-height:calc(100vh - 100px);overflow:auto}
@@ -153,29 +126,6 @@ button,select,input{font:inherit;color:inherit}
 .more:hover{background:var(--ink);color:var(--bg)}
 .empty{display:none;text-align:center;padding:60px 20px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
 </style>
-<div class="wrap main" id="results">
-  <aside class="side" id="side" aria-label="الفلاتر">
-    <h3>الفلاتر <button type="button" id="clearAll">مسح الكل</button></h3>
-    <div class="fg"><label for="fb">الموديل</label><select id="fb"><option value="">كل الموديلات</option></select></div>
-    <div class="fg"><fieldset><legend>السنة</legend><div class="two"><select id="fy1" aria-label="من سنة"><option value="">من</option></select><select id="fy2" aria-label="إلى سنة"><option value="">إلى</option></select></div></fieldset></div>
-    <div class="fg"><fieldset><legend>السعر (مليون وون)</legend><div class="two"><input id="fp1" type="number" min="0" placeholder="من" inputmode="numeric" aria-label="أقل سعر"><input id="fp2" type="number" min="0" placeholder="إلى" inputmode="numeric" aria-label="أعلى سعر"></div></fieldset></div>
-    <div class="fg"><label for="fk">أقصى كيلومترات</label><select id="fk"><option value="">أي عدد</option><option value="30000">أقل من 30 ألف</option><option value="60000">أقل من 60 ألف</option><option value="100000">أقل من 100 ألف</option><option value="150000">أقل من 150 ألف</option></select></div>
-    <div class="fg"><fieldset><legend>الوقود</legend><div class="opts" id="ff"></div></fieldset></div>
-    
-    <button class="closeF" type="button" id="closeF">اعرض النتايج</button>
-  </aside>
-  <div class="scrim" id="scrim"></div>
-  <section aria-live="polite">
-    <div class="bar"><h2>العربيات</h2><span class="count" id="cnt"></span>
-      <div class="sp"><button class="fbtn" type="button" id="openF">الفلاتر</button>
-      <select id="sort" aria-label="الترتيب"><option value="new">الأحدث موديلاً</option><option value="cheap">السعر: من الأقل</option><option value="exp">السعر: من الأعلى</option><option value="km">الأقل كيلومترات</option></select></div></div>
-    <div class="active" id="act"></div>
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="empty"><h3>مفيش عربيات مطابقة</h3><p>جرّب توسّع الفلاتر أو تمسحها.</p></div>
-    <button class="more" type="button" id="more">اعرض عربيات أكتر</button>
-  </section>
-</div>
-
 <style>
 .how{background:var(--card);border-block:1px solid var(--line);padding:64px 0}
 .how h2,.faq h2{font-size:30px;margin-bottom:8px}
@@ -193,24 +143,6 @@ footer{background:var(--dark);color:#aeb6c2;padding:40px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer p{max-width:46em;margin:8px 0 0}
 </style>
-<section class="how" id="how"><div class="wrap">
-  <h2>إزاي تلاقي عربيتك</h2><p class="sub">من البحث لحد ما توصل لصاحب العربية، في 4 خطوات.</p>
-  <div class="steps">
-    <div><h3>دوّر وفلتر</h3><p>بالماركة والسنة والسعر والكيلومترات ونوع الوقود.</p></div>
-    <div><h3>افتح التفاصيل</h3><p>اضغط على أي عربية تشوف كل صورها ومواصفاتها.</p></div>
-    <div><h3>راجع الإعلان الأصلي</h3><p>كل عربية ليها لينك مباشر لإعلانها على الموقع الكوري.</p></div>
-    <div><h3>كلّم البيّاع</h3><p>رقم البيّاع ونتيجة الفحص موجودين في صفحة الإعلان الأصلي.</p></div>
-  </div>
-</div></section>
-<section class="faq" id="faq"><div class="wrap">
-  <h2>أسئلة شائعة</h2><p class="sub">قبل ما تبدأ.</p>
-  <details><summary>الأسعار دي بالعملة إيه؟</summary><p>كل الأسعار بالمليون وون كوري زي ما هي في الإعلان الأصلي. السعر ده للعربية في كوريا، من غير شحن أو جمارك.</p></details>
-  <details><summary>الإعلانات دي متحدّثة؟</summary><p>بنحدّث الإعلانات بشكل دوري، بس ممكن عربية تكون اتباعت قبل التحديث الجاي. راجع الإعلان الأصلي دايماً قبل أي اتفاق.</p></details>
-  <details><summary>مين بيبيع العربيات؟</summary><p>البيّاعين هما أصحاب الإعلانات على Encar. CarHub Korea بيجمع الإعلانات بس، ومش طرف في البيع.</p></details>
-  <details><summary>الموقع بيتحدّث إمتى؟</summary><p>كل ساعتين بنجيب أحدث إعلانات هيونداي وكيا، والإعلانات اللي اتشالت من Encar بتتشال من عندنا كمان.</p></details>
-</div></section>
-<footer><div class="wrap"><div><a class="logo" href="#">CarHub <b>Korea</b></a><p>الصور والأسعار والمواصفات من الإعلانات الأصلية وملك أصحابها. راجع كل التفاصيل مع البيّاع قبل الشراء.</p></div><div id="upd"></div></div></footer>
-
 <style>
 dialog{background:var(--card);color:var(--ink);border:0;padding:0;border-radius:18px;width:min(980px,94vw);max-height:92vh;overflow:auto;box-shadow:0 30px 80px #0007}
 dialog::backdrop{background:#0b0f17b3}
@@ -228,62 +160,152 @@ dialog::backdrop{background:#0b0f17b3}
 .x{position:absolute;top:10px;left:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fffe;font-size:20px;cursor:pointer;z-index:2}
 @media(max-width:760px){.md{grid-template-columns:1fr}}
 </style>
-<dialog id="dlg"><div class="md"><div class="mg"><button class="x" id="dx" aria-label="قفل">✕</button><img class="big" id="dImg" alt=""><div class="th" id="dTh"></div></div><div class="mi" id="dInfo"></div></div></dialog>
-
+<style>
+[dir=ltr] .hero::after{background:linear-gradient(270deg,rgba(11,15,23,.25) 0%,rgba(11,15,23,.85) 62%,rgba(11,15,23,.95) 100%)}
+[dir=ltr] .ph .prev{right:auto;left:8px}[dir=ltr] .ph .next{left:auto;right:8px}
+[dir=ltr] .x{left:auto;right:10px}
+@media(max-width:980px){[dir=ltr] .side{inset:0 0 0 auto;transform:translateX(105%)}[dir=ltr] .side.open{transform:none}}
+.lang{display:flex;border:1px solid #ffffff2a;border-radius:10px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:#c9cfd9;padding:0 10px;height:38px;cursor:pointer;font-weight:600;font-size:13.5px}
+.lang button[aria-pressed=true]{background:#fff;color:#0b0f17}
+:lang(ko) body,:lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(ko) .disp{font-family:"Noto Sans KR","IBM Plex Sans Arabic",sans-serif}
+:lang(en) body{font-family:"Inter","IBM Plex Sans Arabic",sans-serif}:lang(en) h1,:lang(en) h2,:lang(en) h3{font-family:"Inter",sans-serif;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><path d="M1 17a16 16 0 0 1 32 0a8 8 0 0 1-16 0a8 8 0 0 0-16 0z" fill="#d7263d"/><path d="M33 17a16 16 0 0 1-32 0a8 8 0 0 1 16 0a8 8 0 0 0 16 0z" fill="#1d4ed8"/></svg>CarHub <b>Korea</b></a>
+  <nav><a href="#brands" data-t="navBrands"></a><a href="#how" data-t="navHow"></a><a href="#faq" data-t="navFaq"></a><a class="cta" href="#results" data-t="navCta"></a></nav>
+  <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button><button type="button" data-l="ko">한</button></div>
+  <button class="theme" id="theme" type="button" data-ta="themeLbl"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="wrap">
+    <span class="eyebrow"><i></i><span id="updEye"></span></span>
+    <h1 data-th="h1"></h1>
+    <p data-t="lead"></p>
+    <form class="search" id="heroSearch">
+      <input id="hq" type="search" data-tp="ph">
+      <select id="hb"></select>
+      <select id="hp"></select>
+      <button type="submit" data-t="search"></button>
+    </form>
+    <div class="kpis"><div><strong id="kCount">—</strong><span data-t="kCars"></span></div><div><strong id="kH">—</strong><span data-t="hyundai"></span></div><div><strong id="kK">—</strong><span data-t="kia"></span></div><div><strong id="kMin">—</strong><span data-t="kMin"></span></div></div>
+  </div>
+</section>
+<section class="brands" id="brands"><div class="wrap tabsw"><div class="tabs" id="tabs" role="tablist"></div><div class="models" id="brandChips"></div></div></section>
+<div class="wrap main" id="results">
+  <aside class="side" id="side">
+    <h3><span data-t="filters"></span> <button type="button" id="clearAll" data-t="clear"></button></h3>
+    <div class="fg"><label for="fb" data-t="model"></label><select id="fb"></select></div>
+    <div class="fg"><fieldset><legend data-t="year"></legend><div class="two"><select id="fy1"></select><select id="fy2"></select></div></fieldset></div>
+    <div class="fg"><fieldset><legend data-t="price"></legend><div class="two"><input id="fp1" type="number" min="0" inputmode="numeric" data-tp="from"><input id="fp2" type="number" min="0" inputmode="numeric" data-tp="to"></div></fieldset></div>
+    <div class="fg"><label for="fk" data-t="kmMax"></label><select id="fk"></select></div>
+    <div class="fg"><fieldset><legend data-t="fuel"></legend><div class="opts" id="ff"></div></fieldset></div>
+    <button class="closeF" type="button" id="closeF" data-t="showRes"></button>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <section aria-live="polite">
+    <div class="bar"><h2 data-t="listTitle"></h2><span class="count" id="cnt"></span>
+      <div class="sp"><button class="fbtn" type="button" id="openF" data-t="filters"></button><select id="sort"></select></div></div>
+    <div class="active" id="act"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty"><h3 data-t="emptyT"></h3><p data-t="emptyP"></p></div>
+    <button class="more" type="button" id="more" data-t="more"></button>
+  </section>
+</div>
+<section class="how" id="how"><div class="wrap">
+  <h2 data-t="howT"></h2><p class="sub" data-t="howS"></p>
+  <div class="steps"><div><h3 data-t="s1t"></h3><p data-t="s1p"></p></div><div><h3 data-t="s2t"></h3><p data-t="s2p"></p></div><div><h3 data-t="s3t"></h3><p data-t="s3p"></p></div><div><h3 data-t="s4t"></h3><p data-t="s4p"></p></div></div>
+</div></section>
+<section class="faq" id="faq"><div class="wrap">
+  <h2 data-t="faqT"></h2><p class="sub" data-t="faqS"></p>
+  <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+  <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+  <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+</div></section>
+<footer><div class="wrap"><div><a class="logo" href="#">CarHub <b>Korea</b></a><p data-t="foot"></p></div><div id="upd"></div></div></footer>
+<dialog id="dlg"><div class="md"><div class="mg"><button class="x" id="dx">✕</button><img class="big" id="dImg" alt=""><div class="th" id="dTh"></div></div><div class="mi" id="dInfo"></div></div></dialog>
+<script src="i18n.js"></script>
 <script src="data.js"></script>
 <script>
 {
-const D=window.CARHUB_DATA||{encar:[]};
-const enc=p=>"https://ci.encar.com/carpicture"+p+".jpg?impolicy=heightRate&rh=600&cw=800&ch=600&cg=Center";
-const cars=(D.encar||[]).filter(r=>r[1]==="هيونداي"||r[1]==="كيا").map(([id,brand,model,trim,fuel,year,km,price,city,ph],i)=>({i,id,brand,model,trim,fuel,year:+year,km,price,city,url:"https://fem.encar.com/cars/detail/"+id,photos:ph.map(enc)}));
+const D=window.CARHUB_DATA||{cars:[]},DI=window.CH_DICT,UI=window.CH_UI;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L=(()=>{try{const v=localStorage.getItem("ch-lang");if(UI[v])return v}catch(e){}const n=(navigator.language||"").slice(0,2);return UI[n]?n:"ar"})();
+const T=(k,v={})=>String(UI[L][k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"");
+const keyCache={ar:Object.keys(DI.ar).sort((a,b)=>b.length-a.length),en:Object.keys(DI.en).sort((a,b)=>b.length-a.length)};
+const memo={};
+function tr(t,l=L){if(l==="ko"||!t)return t||"";const k=l+"|"+t;if(memo[k]!=null)return memo[k];let s=t;for(const w of keyCache[l])if(s.includes(w))s=s.split(w).join(DI[l][w]);
+ s=s.replace(/(\d+)\s*세대/g,(_,n)=>DI.gen[l](n)).replace(/(\d+)\s*인승/g,(_,n)=>DI.seats[l](n)).replace(/[가-힣]+/g,"").replace(/\(\s*\)/g,"").replace(/\s+/g," ").trim();return memo[k]=s}
+const KOF={"가솔린+전기":"하이브리드","디젤+전기":"하이브리드","LPG+전기":"하이브리드","LPG(일반인 구입)":"LPG","전기":"전기차"};
+const fuelT=f=>L==="ko"?(KOF[f]||f):(DI.fuel[f]?.[L]||tr(f));
+const cityT=c=>L==="ko"?(c||"한국"):(DI.city[c]?.[L]||T("korea"));
+const brandT=b=>T(b==="h"?"hyundai":"kia");
+const enc=p=>"https://ci.encar.com/carpicture"+p+".jpg?impolicy=heightRate&rh=600&cw=800&ch=600&cg=Center";
+const cars=(D.cars||[]).map(([id,b,model,trim,fuel,year,km,price,city,ph],i)=>({i,id,b,model,trim,fuel,year:+year,km,price,city,url:"https://fem.encar.com/cars/detail/"+id,photos:ph.map(enc)}));
+const baseKo=m=>m.replace(/\s*\(.*?\)/g,"").replace(/\s*\d+세대.*$/,"").replace(/\s*(하이브리드|일렉트릭)$/,"").replace(/^(디 올 뉴|더 올 뉴|올 뉴|베리 뉴|더 뉴|뉴|더|디)\s+/,"").trim();
+cars.forEach(c=>c.base=baseKo(c.model));
 const n=x=>Number(x).toLocaleString("en-US");
 const mil=p=>(p/100).toLocaleString("en-US",{maximumFractionDigits:1});
-const base=m=>m.replace(/\s*\(.*?\)/g,"").replace(/ الجيل .*$/,"").replace(/ (هايبرد|الكهربا)$/,"").trim();
-cars.forEach(c=>c.base=base(c.model));
-const BR=[["","الكل","#0e1116","H·K"],["هيونداي","هيونداي","#0b3d91","H"],["كيا","كيا","#05141f","KIA"]];
 const years=[...new Set(cars.map(c=>c.year))].sort((a,b)=>b-a);
 const fuels=[...new Set(cars.map(c=>c.fuel))];
-const o=v=>`<option value="${esc(v)}">${esc(v)}</option>`;
-$("hb").insertAdjacentHTML("beforeend",["هيونداي","كيا"].map(o).join(""));
-$("fy1").insertAdjacentHTML("beforeend",[...years].reverse().map(o).join(""));$("fy2").insertAdjacentHTML("beforeend",years.map(o).join(""));
-$("ff").innerHTML=fuels.map(f=>`<button type="button" class="opt" aria-pressed="false" data-v="${esc(f)}">${esc(f)}</button>`).join("");
-const cnt=b=>cars.filter(c=>!b||c.brand===b).length;
-$("kCount").textContent=n(cars.length);$("kH").textContent=n(cnt("هيونداي"));$("kK").textContent=n(cnt("كيا"));
-$("kMin").textContent=cars.length?mil(Math.min(...cars.map(c=>c.price))):"—";
-const ago=iso=>{const d=new Date(iso);if(isNaN(d))return"";const m=Math.round((Date.now()-d)/60000);return m<60?`من ${Math.max(m,1)} دقيقة`:m<1440?`من ${Math.round(m/60)} ساعة`:d.toLocaleDateString("ar-EG")};
-if(D.updated){$("updEye").textContent="آخر تحديث "+ago(D.updated)+" · بيتحدّث كل ساعتين";$("upd").textContent="آخر تحديث: "+new Date(D.updated).toLocaleString("ar-EG")}
-const hero=cars.find(c=>/جينيسيس|باليسيد|كرنفال|سانتافي/.test(c.model)&&c.year>=2023)||cars[0];
-if(hero)$("heroBg").style.backgroundImage=`url("${hero.photos[0]}")`;
-
+const cnt=b=>cars.filter(c=>!b||c.b===b).length;
 const st={q:"",b:"",m:"",y1:0,y2:0,p1:0,p2:0,k:0,f:new Set(),sort:"new"};
 const PAGE=24;let shown=PAGE,list=[];
+const o=(v,t)=>`<option value="${esc(v)}">${esc(t??v)}</option>`;
+function ago(iso){const d=new Date(iso);if(isNaN(d))return"";const m=Math.round((Date.now()-d)/60000);return m<60?T("minAgo",{n:Math.max(m,1)}):m<1440?T("hrAgo",{n:Math.round(m/60)}):d.toLocaleDateString(UI[L].locale)}
+function applyLang(){
+ const h=document.documentElement;h.lang=L;h.dir=UI[L].dir;document.title=UI[L].title;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
+ document.querySelectorAll("[data-th]").forEach(e=>e.innerHTML=T(e.dataset.th));
+ document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=T(e.dataset.tp));
+ document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",T(e.dataset.ta)));
+ document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===L)));
+ $("dx").setAttribute("aria-label",T("close"));
+ $("hb").innerHTML=o("",T("bothBrands"))+o("h",T("hyundai"))+o("k",T("kia"));
+ $("hp").innerHTML=o("",T("anyBudget"))+[1000,2000,3000,5000,8000].map(v=>o(v,T("upTo",{n:v/100}))).join("");
+ $("fy1").innerHTML=o("",T("from"))+[...years].reverse().map(y=>o(y)).join("");$("fy2").innerHTML=o("",T("to"))+years.map(y=>o(y)).join("");
+ $("fy1").value=st.y1||"";$("fy2").value=st.y2||"";
+ $("fk").innerHTML=o("",T("anyKm"))+[30000,60000,100000,150000].map(v=>o(v,T("lessKm",{n:n(v)}))).join("");$("fk").value=st.k||"";
+ $("sort").innerHTML=[["new","sNew"],["cheap","sCheap"],["exp","sExp"],["km","sKm"]].map(([v,k])=>o(v,T(k))).join("");$("sort").value=st.sort;
+ $("ff").innerHTML=fuels.map(f=>`<button type="button" class="opt" aria-pressed="${st.f.has(f)}" data-v="${esc(f)}">${esc(fuelT(f))}</button>`).join("");
+ $("updEye").textContent=D.updated?T("eyeUpd",{t:ago(D.updated)}):T("eye");
+ $("upd").textContent=D.updated?T("lastUpd",{t:new Date(D.updated).toLocaleString(UI[L].locale)}):"";
+ render();
+}
+$("kCount").textContent=n(cars.length);$("kH").textContent=n(cnt("h"));$("kK").textContent=n(cnt("k"));
+$("kMin").textContent=cars.length?mil(Math.min(...cars.map(c=>c.price))):"—";
+const hero=cars.find(c=>/팰리세이드|카니발|싼타페|쏘렌토/.test(c.model)&&c.year>=2023)||cars[0];
+if(hero)$("heroBg").style.backgroundImage=`url("${hero.photos[0]}")`;
 function tabs(){
- $("tabs").innerHTML=BR.map(([v,t,c,l])=>`<button type="button" class="tab" role="tab" aria-selected="${st.b===v}" data-b="${esc(v)}"><span class="lg" style="background:${c}">${l}</span><span><b>${t}</b><small>${n(cnt(v))} عربية</small></span></button>`).join("");
- const ms={};cars.filter(c=>!st.b||c.brand===st.b).forEach(c=>ms[c.base]=(ms[c.base]||0)+1);
+ $("tabs").innerHTML=[["","all","#0e1116","H·K"],["h","hyundai","#0b3d91","H"],["k","kia","#05141f","KIA"]].map(([v,k,c,l])=>`<button type="button" class="tab" role="tab" aria-selected="${st.b===v}" data-b="${v}"><span class="lg" style="background:${c}">${l}</span><span><b>${T(k)}</b><small>${n(cnt(v))} ${T("cars")}</small></span></button>`).join("");
+ const ms={};cars.filter(c=>!st.b||c.b===st.b).forEach(c=>ms[c.base]=(ms[c.base]||0)+1);
  const top=Object.keys(ms).sort((a,b)=>ms[b]-ms[a]);
- $("brandChips").innerHTML=`<button type="button" class="chip" aria-pressed="${!st.m}" data-m="">كل الموديلات</button>`+top.map(m=>`<button type="button" class="chip" aria-pressed="${st.m===m}" data-m="${esc(m)}">${esc(m)} <small>${ms[m]}</small></button>`).join("");
- $("fb").innerHTML=`<option value="">كل الموديلات</option>`+top.map(o).join("");$("fb").value=st.m;
+ $("brandChips").innerHTML=`<button type="button" class="chip" aria-pressed="${!st.m}" data-m="">${T("allModels")}</button>`+top.map(m=>`<button type="button" class="chip" aria-pressed="${st.m===m}" data-m="${esc(m)}">${esc(tr(m))} <small>${ms[m]}</small></button>`).join("");
+ $("fb").innerHTML=o("",T("allModels"))+top.map(m=>o(m,tr(m))).join("");$("fb").value=st.m;
 }
 function filt(){
  const q=st.q.trim().toLowerCase();
- list=cars.filter(c=>(!q||(c.brand+" "+c.model+" "+c.trim).toLowerCase().includes(q))&&(!st.b||c.brand===st.b)&&(!st.m||c.base===st.m)&&(!st.y1||c.year>=st.y1)&&(!st.y2||c.year<=st.y2)&&(!st.p1||c.price>=st.p1*100)&&(!st.p2||c.price<=st.p2*100)&&(!st.k||c.km<=st.k)&&(!st.f.size||st.f.has(c.fuel)));
+ list=cars.filter(c=>(!q||[c.model,c.trim,tr(c.model,"ar"),tr(c.model,"en"),tr(c.trim,"ar"),tr(c.trim,"en"),T(c.b==="h"?"hyundai":"kia")].join(" ").toLowerCase().includes(q))&&(!st.b||c.b===st.b)&&(!st.m||c.base===st.m)&&(!st.y1||c.year>=st.y1)&&(!st.y2||c.year<=st.y2)&&(!st.p1||c.price>=st.p1*100)&&(!st.p2||c.price<=st.p2*100)&&(!st.k||c.km<=st.k)&&(!st.f.size||st.f.has(c.fuel)));
  list.sort({new:(a,b)=>b.year-a.year||a.km-b.km,cheap:(a,b)=>a.price-b.price,exp:(a,b)=>b.price-a.price,km:(a,b)=>a.km-b.km}[st.sort]);
 }
-const card=c=>`<article class="car" data-i="${c.i}" tabindex="0" aria-label="${esc(c.brand+" "+c.model)}">
-<div class="ph" data-k="0"><img src="${esc(c.photos[0])}" alt="${esc(c.brand+" "+c.model)}" loading="lazy"><span class="badge">${esc(c.brand)}</span>${c.photos.length>1?`<span class="n">1/${c.photos.length}</span><button class="nav prev" type="button" aria-label="الصورة اللي قبلها">‹</button><button class="nav next" type="button" aria-label="الصورة اللي بعدها">›</button>`:""}</div>
-<div class="cb"><div class="meta">${esc(c.year)} · ${n(c.km)} كم · ${esc(c.fuel)}</div><h3>${esc(c.brand)} ${esc(c.model)}</h3><div class="trim">${esc(c.trim)}</div>
-<div class="pr"><strong>${mil(c.price)}</strong><span>مليون وون</span></div><div class="loc">${esc(c.city)}، كوريا</div>
-<div class="acts"><a class="btn b1" href="${esc(c.url)}" target="_blank" rel="noopener">رقم البيّاع</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">الإعلان الأصلي</a></div></div></article>`;
+const name=c=>brandT(c.b)+" "+tr(c.model);
+const card=c=>`<article class="car" data-i="${c.i}" tabindex="0" aria-label="${esc(name(c))}">
+<div class="ph" data-k="0"><img src="${esc(c.photos[0])}" alt="${esc(name(c))}" loading="lazy"><span class="badge">${esc(brandT(c.b))}</span>${c.photos.length>1?`<span class="n">1/${c.photos.length}</span><button class="nav prev" type="button" aria-label="${T("prev")}">‹</button><button class="nav next" type="button" aria-label="${T("next")}">›</button>`:""}</div>
+<div class="cb"><div class="meta">${c.year} · ${n(c.km)} ${T("km")} · ${esc(fuelT(c.fuel))}</div><h3>${esc(name(c))}</h3><div class="trim">${esc(tr(c.trim))}</div>
+<div class="pr"><strong>${mil(c.price)}</strong><span>${T("mil")}</span></div><div class="loc">${esc(cityT(c.city))}${L!=="ko"?", "+T("korea"):""}</div>
+<div class="acts"><a class="btn b1" href="${esc(c.url)}" target="_blank" rel="noopener">${T("seller")}</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">${T("orig")}</a></div></div></article>`;
 function chips(){
- const a=[];if(st.q)a.push(["q","بحث: "+st.q]);if(st.m)a.push(["m",st.m]);if(st.y1)a.push(["y1","من "+st.y1]);if(st.y2)a.push(["y2","لحد "+st.y2]);if(st.p1)a.push(["p1","من "+st.p1+" مليون"]);if(st.p2)a.push(["p2","لحد "+st.p2+" مليون"]);if(st.k)a.push(["k","أقل من "+n(st.k)+" كم"]);st.f.forEach(v=>a.push(["f:"+v,v]));
+ const a=[];if(st.q)a.push(["q",T("chQ",{v:st.q})]);if(st.m)a.push(["m",tr(st.m)]);if(st.y1)a.push(["y1",T("chFrom",{v:st.y1})]);if(st.y2)a.push(["y2",T("chTo",{v:st.y2})]);if(st.p1)a.push(["p1",T("chPFrom",{v:st.p1})]);if(st.p2)a.push(["p2",T("chPTo",{v:st.p2})]);if(st.k)a.push(["k",T("lessKm",{n:n(st.k)})]);st.f.forEach(v=>a.push(["f:"+v,fuelT(v)]));
  $("act").innerHTML=a.map(([k,t])=>`<button type="button" data-k="${esc(k)}">${esc(t)}</button>`).join("");
 }
 function render(reset){
  if(reset)shown=PAGE;filt();chips();tabs();
  $("grid").innerHTML=list.slice(0,shown).map(card).join("");
- $("cnt").textContent=n(list.length)+" عربية";
+ $("cnt").textContent=n(list.length)+" "+T("cars");
  $("empty").style.display=list.length?"none":"block";
  $("more").style.display=shown<list.length?"block":"none";
  $("hb").value=st.b;
@@ -303,7 +325,7 @@ $("more").addEventListener("click",()=>{shown+=PAGE;render()});
 const side=$("side"),scrim=$("scrim");const openF=v=>{side.classList.toggle("open",v);scrim.classList.toggle("on",v)};
 $("openF").addEventListener("click",()=>openF(true));$("closeF").addEventListener("click",()=>openF(false));scrim.addEventListener("click",()=>openF(false));
 $("theme").addEventListener("click",()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("ch-theme",t)}catch(e){}});
-
+$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;try{localStorage.setItem("ch-lang",L)}catch(e){}applyLang()});
 const grid=$("grid");
 grid.addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG")im.style.opacity=".2"},true);
 function step(ph,d){const c=cars[+ph.closest(".car").dataset.i];const k=(+ph.dataset.k+d+c.photos.length)%c.photos.length;ph.dataset.k=k;ph.querySelector("img").src=c.photos[k];ph.querySelector(".n").textContent=(k+1)+"/"+c.photos.length}
@@ -311,19 +333,19 @@ grid.addEventListener("click",e=>{const nv=e.target.closest(".nav");if(nv){e.sto
 grid.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("car"))openD(cars[+e.target.dataset.i])});
 const dlg=$("dlg");
 function openD(c){
- const big=$("dImg");big.src=c.photos[0];big.alt=c.brand+" "+c.model;
- $("dTh").innerHTML=c.photos.length>1?c.photos.map((p,i)=>`<img src="${esc(p)}" alt="صورة ${i+1}" aria-current="${i===0}">`).join(""):"";
- $("dInfo").innerHTML=`<span class="badge" style="align-self:flex-start;background:var(--chipA);border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700">${esc(c.brand)}</span><h3>${esc(c.brand)} ${esc(c.model)}</h3><div class="trim" style="white-space:normal">${esc(c.trim)}</div>
- <div class="pr"><strong>${mil(c.price)}</strong><span>مليون وون</span></div>
- <dl class="specs"><div><dt>سنة الموديل</dt><dd>${esc(c.year)}</dd></div><div><dt>الكيلومترات</dt><dd>${n(c.km)} كم</dd></div><div><dt>الوقود</dt><dd>${esc(c.fuel)}</dd></div><div><dt>المكان</dt><dd>${esc(c.city)}</dd></div></dl>
- <div class="acts" style="margin-top:8px"><a class="btn b1" href="${esc(c.url)}" target="_blank" rel="noopener">رقم البيّاع</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">الإعلان الأصلي</a></div>
- <p class="meta" style="margin:0">رقم البيّاع والفحص والتاريخ الكامل للعربية موجودين في صفحة الإعلان الأصلي على Encar.</p>`;
+ const big=$("dImg");big.src=c.photos[0];big.alt=name(c);
+ $("dTh").innerHTML=c.photos.length>1?c.photos.map((p,i)=>`<img src="${esc(p)}" alt="${i+1}" aria-current="${i===0}">`).join(""):"";
+ $("dInfo").innerHTML=`<span class="badge" style="align-self:flex-start;background:var(--chipA);border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700">${esc(brandT(c.b))}</span><h3>${esc(name(c))}</h3><div class="trim" style="white-space:normal">${esc(tr(c.trim))}</div>
+ <div class="pr"><strong>${mil(c.price)}</strong><span>${T("mil")}</span></div>
+ <dl class="specs"><div><dt>${T("dYear")}</dt><dd>${c.year}</dd></div><div><dt>${T("dKm")}</dt><dd>${n(c.km)} ${T("km")}</dd></div><div><dt>${T("dFuel")}</dt><dd>${esc(fuelT(c.fuel))}</dd></div><div><dt>${T("dPlace")}</dt><dd>${esc(cityT(c.city))}</dd></div></dl>
+ <div class="acts" style="margin-top:8px"><a class="btn b1" href="${esc(c.url)}" target="_blank" rel="noopener">${T("seller")}</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">${T("orig")}</a></div>
+ <p class="meta" style="margin:0">${T("dNote")}</p>`;
  dlg.showModal();
 }
 $("dTh").addEventListener("click",e=>{const t=e.target.closest("img");if(!t)return;$("dImg").src=t.src;$("dTh").querySelectorAll("img").forEach(i=>i.setAttribute("aria-current",String(i===t)))});
 $("dx").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-render(true);
+applyLang();render(true);
 }
 </script>
 </body>
