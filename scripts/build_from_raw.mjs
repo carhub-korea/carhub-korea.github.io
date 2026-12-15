@@ -1,6 +1,6 @@
 // يحوّل بيانات Encar الخام لـ data.js (الأسامي بالكوري الأصلي، والترجمة بتحصل في الموقع حسب اللغة)
 import { readFileSync, writeFileSync } from "node:fs";
-const SKIP = /포터|봉고|마이티|카운티|파비스|엑시언트|트럭|버스|덤프|냉동|탑차/;
+const SKIP = /포터|봉고|마이티|카운티|파비스|엑시언트|트럭|버스|덤프|냉동|탑차|어린이보호|냉동차/;
 const raw = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const BK = { "현대": "h", "기아": "k" };
 const seen = new Set(), rows = [];
