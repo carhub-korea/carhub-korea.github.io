@@ -276,7 +276,7 @@ const fuelT=f=>L==="ko"?(KOF[f]||f):(DI.fuel[f]?.[L]||tr(f));
 const cityT=c=>L==="ko"?(c||"한국"):(DI.city[c]?.[L]||T("korea"));
 const brandT=b=>T(b==="h"?"hyundai":"kia");
 const enc=p=>"https://ci.encar.com/carpicture"+p+".jpg?impolicy=heightRate&rh=600&cw=800&ch=600&cg=Center";
-const cars=(D.cars||[]).map(([id,b,model,trim,fuel,year,km,price,city,ph],i)=>({i,id,b,model,trim,fuel,year:+year,km,price,city,url:"https://fem.encar.com/cars/detail/"+id,photos:ph.map(enc)}));
+const cars=(D.cars||[]).map(([id,b,model,trim,fuel,year,km,price,city,ph],i)=>({i,id,b,model,trim,fuel,year:+year,km,price,city,url:"https://fem.encar.com/cars/detail/"+id,photos:(Array.isArray(ph[1])?ph[1].map(x=>ph[0]+"_"+x):ph).map(enc)}));
 const baseKo=m=>m.replace(/\s*\(.*?\)/g,"").replace(/\s*\d+세대.*$/,"").replace(/\s*(하이브리드|일렉트릭)$/,"").replace(/^(디 올 뉴|더 올 뉴|올 뉴|베리 뉴|더 뉴|뉴|더|디)\s+/,"").trim();
 cars.forEach(c=>c.base=baseKo(c.model));
 const n=x=>Number(x).toLocaleString("en-US");
