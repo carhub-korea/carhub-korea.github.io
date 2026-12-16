@@ -196,6 +196,38 @@ dialog::backdrop{background:#05070bcc;backdrop-filter:blur(3px)}
 [dir=ltr] .x{left:auto;right:12px}
 .meta{font-size:13px;color:var(--mute)}
 @media(max-width:760px){.md{grid-template-columns:1fr}}
+
+/* refinements */
+.kick{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--red);text-transform:uppercase}
+.cb h3{font-size:18px;margin-top:2px}
+.specl{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0!important;margin:10px 0 6px!important;gap:10px!important;flex-wrap:nowrap!important;overflow:hidden}
+.specl li{background:none!important;padding:0!important;font-size:13px;color:var(--ink2)}
+.specl li+li{border-inline-start:1px solid var(--line);padding-inline-start:10px!important}
+.ph{aspect-ratio:4/3}
+.ph::after{display:none}
+.bdg{background:#0d1117d9;color:#fff;backdrop-filter:blur(6px);font-weight:600;padding:4px 10px;font-size:11.5px}
+.ph .n{background:#0d1117b3;border-radius:6px;padding:2px 8px}
+.fav{width:34px;height:34px;background:#ffffffe6}
+.pr strong{font-size:26px}
+.acts{grid-template-columns:1.2fr 1fr}
+.b1{background:var(--ink);color:var(--bg)}.b1:hover{background:var(--ink);opacity:.88}
+.car{border-radius:18px}
+.car:hover{transform:translateY(-4px)}
+.grid{gap:22px}
+.models{scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);padding-inline:6px}
+.models::-webkit-scrollbar{display:none}
+.chip{padding:8px 16px;font-size:14px;background:var(--card)}
+.tabs{display:inline-grid;grid-template-columns:repeat(3,auto);gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:16px}
+.tab{border:0;background:transparent;padding:9px 18px;border-radius:12px;gap:10px;box-shadow:none!important}
+.tab .lg{width:32px;height:32px;border-radius:9px;font-size:11px}
+.tab b{font-size:15.5px;display:inline}.tab small{font-size:12.5px;margin-inline-start:6px}
+.tab[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px #0d111722,0 4px 12px #0d11170f!important}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tab{flex-direction:row;padding:8px;justify-content:center}.tab .lg{display:none}.tab small{display:block;margin:0}}
+.brands{padding-top:34px}
+.side{border-radius:18px}
+.bar h2{font-size:26px}
+.how{background:var(--bg);border:0}
+.steps div{background:var(--card)}
 </style>
 </head>
 <body>
@@ -225,7 +257,6 @@ dialog::backdrop{background:#05070bcc;backdrop-filter:blur(3px)}
   </form>
 </div>
 <section class="brands" id="brands"><div class="wrap"><div class="tabs" id="tabs" role="tablist"></div><div class="models" id="brandChips"></div></div></section>
-<div class="wrap" style="margin-top:22px"><div class="trust"><div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg></i><span><b data-t="tr1"></b><small data-t="tr1s"></small></span></div><div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></i><span><b data-t="tr2"></b><small data-t="tr2s"></small></span></div><div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i><span><b data-t="tr3"></b><small data-t="tr3s"></small></span></div><div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><span><b data-t="tr4"></b><small data-t="tr4s"></small></span></div></div></div>
 <div class="wrap main" id="results">
   <aside class="side" id="side">
     <h3><span data-t="filters"></span> <button type="button" id="clearAll" data-t="clear"></button></h3>
@@ -330,8 +361,8 @@ function filt(){
 }
 const name=c=>brandT(c.b)+" "+tr(c.model);
 const card=c=>`<article class="car" data-i="${c.i}" tabindex="0" aria-label="${esc(name(c))}">
-<div class="ph" data-k="0"><img src="${esc(c.photos[0])}" alt="${esc(name(c))}" loading="lazy"><div class="badges"><span class="bdg">${esc(brandT(c.b))}</span>${c.year>=2024?`<span class="bdg r">${T("bNew")}</span>`:""}${c.km<30000?`<span class="bdg g">${T("bLowKm")}</span>`:""}</div><button class="fav" type="button" aria-pressed="${favs.has(c.id)}" aria-label="${T("favs")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9.3-8.6C1.2 8.6 2.9 5 6.4 5c2 0 3.3 1.1 4.1 2.3h3C14.3 6.1 15.6 5 17.6 5c3.5 0 5.2 3.6 3.7 6.4C19 15.6 12 20 12 20z"/></svg></button><span class="yr">${c.year}</span>${c.photos.length>1?`<span class="n">1/${c.photos.length}</span><button class="nav prev" type="button" aria-label="${T("prev")}">‹</button><button class="nav next" type="button" aria-label="${T("next")}">›</button>`:""}</div>
-<div class="cb"><h3>${esc(name(c))}</h3><div class="trim">${esc(tr(c.trim))||"&nbsp;"}</div>
+<div class="ph" data-k="0"><img src="${esc(c.photos[0])}" alt="${esc(name(c))}" loading="lazy">${c.km<30000?`<div class="badges"><span class="bdg">${T("bLowKm")}</span></div>`:c.year>=2024?`<div class="badges"><span class="bdg">${T("bNew")}</span></div>`:""}<button class="fav" type="button" aria-pressed="${favs.has(c.id)}" aria-label="${T("favs")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9.3-8.6C1.2 8.6 2.9 5 6.4 5c2 0 3.3 1.1 4.1 2.3h3C14.3 6.1 15.6 5 17.6 5c3.5 0 5.2 3.6 3.7 6.4C19 15.6 12 20 12 20z"/></svg></button>${c.photos.length>1?`<span class="n">1/${c.photos.length}</span><button class="nav prev" type="button" aria-label="${T("prev")}">‹</button><button class="nav next" type="button" aria-label="${T("next")}">›</button>`:""}</div>
+<div class="cb"><div class="kick">${esc(brandT(c.b))} · ${c.year}</div><h3>${esc(tr(c.model))}</h3><div class="trim">${esc(tr(c.trim))||"&nbsp;"}</div>
 <ul class="specl"><li>${n(c.km)} ${T("km")}</li><li>${esc(fuelT(c.fuel))}</li><li>${esc(cityT(c.city))}</li></ul>
 <div class="pr"><strong>${mil(c.price)}</strong><span>${T("mil")}</span></div>
 <div class="acts"><a class="btn b1" href="${esc(c.url)}" target="_blank" rel="noopener">${T("seller")}</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">${T("orig")}</a></div></div></article>`;
