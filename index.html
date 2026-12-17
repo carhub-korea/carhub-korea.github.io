@@ -340,7 +340,7 @@ function applyLang(){
 }
 $("kCount").textContent=n(cars.length);$("kH").textContent=n(cnt("h"));$("kK").textContent=n(cnt("k"));
 $("kMin").textContent=cars.length?mil(Math.min(...cars.map(c=>c.price))):"—";
-const featPool=cars.filter(c=>/팰리세이드|카니발|싼타페|쏘렌토|그랜저|GV|K8|K5/.test(c.model)&&c.year>=2023).slice(0,8);let fi=0;
+const featPool=cars.filter(c=>/쏘렌토|스포티지|투싼/.test(c.model)).slice(0,8);let fi=0;
 function feat(){const c=featPool[fi%featPool.length]||cars[0];if(!c)return;$("feat").dataset.i=c.i;$("feat").innerHTML=`<img src="${esc(c.photos[0])}" alt="${esc(name(c))}"><span class="tag">${esc(T("featTag"))}</span><div class="ov"><div><h3>${esc(name(c))}</h3><small>${c.year} · ${n(c.km)} ${T("km")} · ${esc(fuelT(c.fuel))}</small></div><div class="p">${mil(c.price)}<span>${T("mil")}</span></div></div>`}
 setInterval(()=>{fi++;feat()},6000);
 $("feat").addEventListener("click",()=>openD(cars[+$("feat").dataset.i]));$("feat").addEventListener("keydown",e=>{if(e.key==="Enter")openD(cars[+$("feat").dataset.i])});
