@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 const ALLOW = /쏘렌토|스포티지|투싼/;
 const MIN_YEAR = 2024;
-const SKIP = /포터|봉고|마이티|카운티|파비스|엑시언트|트럭|버스|덤프|냉동|탑차|어린이보호|어린이|보호차|냉동차|앰뷸런스|구급/;
+const SKIP = /렌터카|렌트카|렌트|리스|포터|봉고|마이티|카운티|파비스|엑시언트|트럭|버스|덤프|냉동|탑차|어린이보호|어린이|보호차|냉동차|앰뷸런스|구급/;
 const raw = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const BK = { "현대": "h", "기아": "k" };
 // الصور بتتخزن مختصرة: [المسار المشترك, [النهايات]]
