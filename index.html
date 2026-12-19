@@ -288,9 +288,9 @@ dialog::backdrop{background:#05070bcc;backdrop-filter:blur(3px)}
   <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
   <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
 </div></section>
-<footer><div class="wrap"><div class="cols"><div><a class="logo" href="#">CarHub <b>Korea</b></a><p data-t="foot"></p></div><div><h4 data-t="fBrowse"></h4><a href="#results" data-t="all"></a><a href="#brands" data-t="hyundai" id="fH"></a><a href="#brands" data-t="kia" id="fK"></a></div><div><h4 data-t="fHelp"></h4><a href="#how" data-t="navHow"></a><a href="#faq" data-t="navFaq"></a><a href="https://www.encar.com" target="_blank" rel="noopener">Encar</a></div></div><div class="bot"><span>© 2026 CarHub Korea</span><span id="upd"></span></div></div></footer>
+<footer><div class="wrap"><div class="cols"><div><a class="logo" href="#">CarHub <b>Korea</b></a><p data-t="foot"></p></div><div><h4 data-t="fBrowse"></h4><a href="#results" data-t="all"></a><a href="#brands" data-t="hyundai" id="fH"></a><a href="#brands" data-t="kia" id="fK"></a></div><div><h4 data-t="fHelp"></h4><a href="#how" data-t="navHow"></a><a href="#faq" data-t="navFaq"></a><a href="https://www.encar.com" target="_blank" rel="noopener">Encar</a><a href="https://buyer.auctionwini.com" target="_blank" rel="noopener">Auctionwini</a></div></div><div class="bot"><span>© 2026 CarHub Korea</span><span id="upd"></span></div></div></footer>
 <dialog id="dlg"><div class="md"><div class="mg"><button class="x" id="dx">✕</button><img class="big" id="dImg" alt=""><div class="th" id="dTh"></div></div><div class="mi" id="dInfo"></div></div></dialog>
-<script>{const v=Math.floor(Date.now()/60000);document.write('<script src="i18n.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script>')}</script>
+<script>{const v=Math.floor(Date.now()/60000);document.write('<script src="i18n.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script><script src="data_aw.js?v='+v+'"><\/script>')}</script>
 <script>
 {
 const D=window.CARHUB_DATA||{cars:[]},DI=window.CH_DICT,UI=window.CH_UI;
@@ -308,6 +308,8 @@ const cityT=c=>L==="ko"?(c||"한국"):(DI.city[c]?.[L]||T("korea"));
 const brandT=b=>T(b==="h"?"hyundai":"kia");
 const enc=p=>"https://ci.encar.com/carpicture"+p+".jpg?impolicy=heightRate&rh=600&cw=800&ch=600&cg=Center";
 const cars=(D.cars||[]).map(([id,b,model,trim,fuel,year,km,price,city,ph],i)=>({i,id,b,model,trim,fuel,year:+year,km,price,city,url:"https://fem.encar.com/cars/detail/"+id,photos:(Array.isArray(ph[1])?ph[1].map(x=>ph[0]+"_"+x):ph).map(enc)}));
+const AW=window.CARHUB_AUCTION||{cars:[]},KRW=1450;
+(AW.cars||[]).forEach(a=>cars.push({...a,i:cars.length,city:"",auc:1,price:Math.round(a.usd*KRW/10000)}));
 const baseKo=m=>m.replace(/\s*\(.*?\)/g,"").replace(/\s*\d+세대.*$/,"").replace(/\s*(하이브리드|일렉트릭)$/,"").replace(/^(디 올 뉴|더 올 뉴|올 뉴|베리 뉴|더 뉴|뉴|더|디)\s+/,"").trim();
 cars.forEach(c=>c.base=baseKo(c.model));
 const n=x=>Number(x).toLocaleString("en-US");
@@ -316,6 +318,9 @@ const years=[...new Set(cars.map(c=>c.year))].sort((a,b)=>b-a);
 const fuels=[...new Set(cars.map(c=>c.fuel))];
 const cnt=b=>cars.filter(c=>!b||c.b===b).length;
 const st={q:"",b:"",m:"",y1:0,y2:0,p1:0,p2:0,k:0,f:new Set(),sort:"new"};
+const usd=x=>"$"+n(x);
+const endT=c=>new Date(c.ends).toLocaleString(UI[L].locale,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const prH=c=>c.auc?`<strong>${usd(c.usd)}</strong><span>${T("bid")}</span>`:`<strong>${mil(c.price)}</strong><span>${T("mil")}</span>`;
 const PAGE=24;let shown=PAGE,list=[];
 const o=(v,t)=>`<option value="${esc(v)}">${esc(t??v)}</option>`;
 function ago(iso){const d=new Date(iso);if(isNaN(d))return"";const m=Math.round((Date.now()-d)/60000);return m<60?T("minAgo",{n:Math.max(m,1)}):m<1440?T("hrAgo",{n:Math.round(m/60)}):d.toLocaleDateString(UI[L].locale)}
@@ -361,10 +366,10 @@ function filt(){
 }
 const name=c=>brandT(c.b)+" "+tr(c.model);
 const card=c=>`<article class="car" data-i="${c.i}" tabindex="0" aria-label="${esc(name(c))}">
-<div class="ph" data-k="0"><img src="${esc(c.photos[0])}" alt="${esc(name(c))}" loading="lazy">${c.km<30000?`<div class="badges"><span class="bdg">${T("bLowKm")}</span></div>`:c.year>=2024?`<div class="badges"><span class="bdg">${T("bNew")}</span></div>`:""}<button class="fav" type="button" aria-pressed="${favs.has(c.id)}" aria-label="${T("favs")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9.3-8.6C1.2 8.6 2.9 5 6.4 5c2 0 3.3 1.1 4.1 2.3h3C14.3 6.1 15.6 5 17.6 5c3.5 0 5.2 3.6 3.7 6.4C19 15.6 12 20 12 20z"/></svg></button>${c.photos.length>1?`<span class="n">1/${c.photos.length}</span><button class="nav prev" type="button" aria-label="${T("prev")}">‹</button><button class="nav next" type="button" aria-label="${T("next")}">›</button>`:""}</div>
+<div class="ph" data-k="0"><img src="${esc(c.photos[0])}" alt="${esc(name(c))}" loading="lazy">${c.auc?`<div class="badges"><span class="bdg">${T("auc")}</span></div>`:c.km<30000?`<div class="badges"><span class="bdg">${T("bLowKm")}</span></div>`:c.year>=2024?`<div class="badges"><span class="bdg">${T("bNew")}</span></div>`:""}<button class="fav" type="button" aria-pressed="${favs.has(c.id)}" aria-label="${T("favs")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9.3-8.6C1.2 8.6 2.9 5 6.4 5c2 0 3.3 1.1 4.1 2.3h3C14.3 6.1 15.6 5 17.6 5c3.5 0 5.2 3.6 3.7 6.4C19 15.6 12 20 12 20z"/></svg></button>${c.photos.length>1?`<span class="n">1/${c.photos.length}</span><button class="nav prev" type="button" aria-label="${T("prev")}">‹</button><button class="nav next" type="button" aria-label="${T("next")}">›</button>`:""}</div>
 <div class="cb"><div class="kick">${esc(brandT(c.b))} · ${c.year}</div><h3>${esc(tr(c.model))}</h3><div class="trim">${esc(tr(c.trim))||"&nbsp;"}</div>
 <ul class="specl"><li>${n(c.km)} ${T("km")}</li><li>${esc(fuelT(c.fuel))}</li><li>${esc(cityT(c.city))}</li></ul>
-<div class="pr"><strong>${mil(c.price)}</strong><span>${T("mil")}</span></div>
+<div class="pr">${prH(c)}</div>${c.auc?`<div class="trim">${T("aucEnds",{t:endT(c)})}</div>`:""}
 <div class="acts"><a class="btn b1" href="${esc(c.url)}" target="_blank" rel="noopener">${T("seller")}</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">${T("orig")}</a></div></div></article>`;
 function chips(){
  const a=[];if(st.q)a.push(["q",T("chQ",{v:st.q})]);if(st.m)a.push(["m",tr(st.m)]);if(st.y1)a.push(["y1",T("chFrom",{v:st.y1})]);if(st.y2)a.push(["y2",T("chTo",{v:st.y2})]);if(st.p1)a.push(["p1",T("chPFrom",{v:st.p1})]);if(st.p2)a.push(["p2",T("chPTo",{v:st.p2})]);if(st.k)a.push(["k",T("lessKm",{n:n(st.k)})]);st.f.forEach(v=>a.push(["f:"+v,fuelT(v)]));
@@ -406,10 +411,10 @@ function openD(c){
  const big=$("dImg");big.src=c.photos[0];big.alt=name(c);
  $("dTh").innerHTML=c.photos.length>1?c.photos.map((p,i)=>`<img src="${esc(p)}" alt="${i+1}" aria-current="${i===0}">`).join(""):"";
  $("dInfo").innerHTML=`<span class="badge" style="align-self:flex-start;background:var(--chipA);border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700">${esc(brandT(c.b))}</span><h3>${esc(name(c))}</h3><div class="trim" style="white-space:normal">${esc(tr(c.trim))}</div>
- <div class="pr"><strong>${mil(c.price)}</strong><span>${T("mil")}</span></div>
+ <div class="pr">${prH(c)}</div>${c.auc?`<div class="trim">${T("aucEnds",{t:endT(c)})}</div>`:""}
  <dl class="specs"><div><dt>${T("dYear")}</dt><dd>${c.year}</dd></div><div><dt>${T("dKm")}</dt><dd>${n(c.km)} ${T("km")}</dd></div><div><dt>${T("dFuel")}</dt><dd>${esc(fuelT(c.fuel))}</dd></div><div><dt>${T("dPlace")}</dt><dd>${esc(cityT(c.city))}</dd></div></dl>
  <div class="acts" style="margin-top:8px"><a class="btn b1" href="${esc(c.url)}" target="_blank" rel="noopener">${T("seller")}</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">${T("orig")}</a></div>
- <p class="meta" style="margin:0">${T("dNote")}</p>`;
+ <p class="meta" style="margin:0">${T(c.auc?"dNoteA":"dNote")}</p>`;
  dlg.showModal();
 }
 $("dTh").addEventListener("click",e=>{const t=e.target.closest("img");if(!t)return;$("dImg").src=t.src;$("dTh").querySelectorAll("img").forEach(i=>i.setAttribute("aria-current",String(i===t)))});
