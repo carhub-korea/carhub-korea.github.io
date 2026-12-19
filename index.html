@@ -311,10 +311,12 @@ const enc=p=>"https://ci.encar.com/carpicture"+p+".jpg?impolicy=heightRate&rh=60
 const cars=(D.cars||[]).map(([id,b,model,trim,fuel,year,km,price,city,ph],i)=>({i,id,b,model,trim,fuel,year:+year,km,price,city,url:"https://fem.encar.com/cars/detail/"+id,photos:(Array.isArray(ph[1])?ph[1].map(x=>ph[0]+"_"+x):ph).map(enc)}));
 const AW=window.CARHUB_AUCTION||{cars:[]},KRW=1450;
 (AW.cars||[]).forEach(a=>cars.push({...a,i:cars.length,city:"",auc:1,src:"Auctionwini",price:Math.round(a.usd*KRW/10000)}));
-const EX=window.CARHUB_EXT||{},AWP="https://imagebox.autowini.com/upload/";
-const exAdd=(rows,src,url,img,phone)=>(rows||[]).forEach(([id,b,model,trim,fuel,year,km,u,ph])=>cars.push({i:cars.length,id:src[0]+id,b,model,trim,fuel,year:+year,km,usd:u,price:Math.round(u*KRW/10000),city:"",src,url:url(id),phone,photos:(Array.isArray(ph[1])?ph[1].map(x=>ph[0]+"/"+x):ph).map(img)}));
+const EX=window.CARHUB_EXT||{};
+const bk=m=>/쏘렌토/.test(m)?"S":/스포티지/.test(m)?"P":/투싼/.test(m)?"T":m;
+const encK=new Set(cars.map(c=>bk(c.model)+c.year+"_"+c.km));
+const exAdd=(rows,src,url,img,phone)=>(rows||[]).forEach(([id,b,model,trim,fuel,year,km,u,ph])=>encK.has(bk(model)+year+"_"+km)||cars.push({i:cars.length,id:src[0]+id,b,model,trim,fuel,year:+year,km,usd:u,price:Math.round(u*KRW/10000),city:"",src,url:url(id),phone,photos:(Array.isArray(ph[1])?ph[1].map(x=>ph[0]+"/"+x):ph).map(img)}));
 exAdd(EX.ab,"Autobell Global",id=>"https://www.autobellglobal.com/usedcar/info/"+id,p=>p,"821086770384");
-exAdd(EX.aw,"Autowini",id=>"https://www.autowini.com/items/"+id,p=>AWP+p+"_320.jpg");
+exAdd(EX.aw,"Autowini",id=>"https://www.autowini.com/items/"+id,p=>"img/aw/"+p+".jpg");
 const baseKo=m=>m.replace(/\s*\(.*?\)/g,"").replace(/\s*\d+세대.*$/,"").replace(/\s*(하이브리드|일렉트릭)$/,"").replace(/^(디 올 뉴|더 올 뉴|올 뉴|베리 뉴|더 뉴|뉴|더|디)\s+/,"").trim();
 cars.forEach(c=>c.base=baseKo(c.model));
 const n=x=>Number(x).toLocaleString("en-US");
