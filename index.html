@@ -65,11 +65,11 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 
 /* search card */
 .sbar{position:relative;z-index:5;margin-top:-62px}
-.search{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--sh)}
+.search{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--sh)}
 .search input,.search select{border:1px solid var(--line);background:var(--soft);border-radius:12px;height:54px;padding:0 16px;font-size:16px;width:100%;color:var(--ink)}
 .search button{border:0;background:var(--red);color:#fff;border-radius:12px;padding:0 30px;font-weight:700;font-size:16px;cursor:pointer;height:54px}
 .search button:hover{background:var(--redD)}
-@media(max-width:760px){.search{grid-template-columns:1fr 1fr}.search input,.search button{grid-column:1/-1}}
+@media(max-width:760px){.search{grid-template-columns:1fr}.search input,.search button{grid-column:1/-1}}
 
 /* brand tabs + models */
 .brands{padding-top:28px}
@@ -253,7 +253,6 @@ dialog::backdrop{background:#05070bcc;backdrop-filter:blur(3px)}
   <form class="search" id="heroSearch">
     <input id="hq" type="search" data-tp="ph">
     <select id="hb"></select>
-    <select id="hp"></select>
     <button type="submit" data-t="search"></button>
   </form>
 </div>
@@ -309,7 +308,7 @@ const cityT=c=>L==="ko"?(c||"한국"):(DI.city[c]?.[L]||T("korea"));
 const brandT=b=>T(b==="h"?"hyundai":"kia");
 const enc=p=>"https://ci.encar.com/carpicture"+p+".jpg?impolicy=heightRate&rh=600&cw=800&ch=600&cg=Center";
 const cars=(D.cars||[]).map(([id,b,model,trim,fuel,year,km,price,city,ph],i)=>({i,id,b,model,trim,fuel,year:+year,km,price,city,url:"https://fem.encar.com/cars/detail/"+id,photos:(Array.isArray(ph[1])?ph[1].map(x=>ph[0]+"_"+x):ph).map(enc)}));
-const AW=window.CARHUB_AUCTION||{cars:[]},KRW=1450;
+const AW=window.CARHUB_AUCTION||{cars:[]},KRW=1470;
 (AW.cars||[]).forEach(a=>cars.push({...a,i:cars.length,city:"",auc:1,src:"Auctionwini",price:Math.round(a.usd*KRW/10000)}));
 const EX=window.CARHUB_EXT||{};
 const bk=m=>/쏘렌토/.test(m)?"S":/스포티지/.test(m)?"P":/투싼/.test(m)?"T":m;
@@ -317,17 +316,19 @@ const encK=new Set(cars.map(c=>bk(c.model)+c.year+"_"+c.km));
 const exAdd=(rows,src,url,img,phone)=>(rows||[]).forEach(([id,b,model,trim,fuel,year,km,u,ph])=>encK.has(bk(model)+year+"_"+km)||cars.push({i:cars.length,id:src[0]+id,b,model,trim,fuel,year:+year,km,usd:u,price:Math.round(u*KRW/10000),city:"",src,url:url(id),phone,photos:(Array.isArray(ph[1])?ph[1].map(x=>ph[0]+"/"+x):ph).map(img)}));
 exAdd(EX.ab,"Autobell Global",id=>"https://www.autobellglobal.com/usedcar/info/"+id,p=>p,"821086770384");
 exAdd(EX.aw,"Autowini",id=>"https://www.autowini.com/items/"+id,p=>"img/aw/"+p+".jpg");
+// كل الأسعار بالدولار (Encar بيتحوّل من الوون بسعر تقريبي)
+cars.forEach(c=>{if(c.usd==null){c.usd=Math.round(c.price*10000/KRW/10)*10;c.conv=1}c.price=c.usd});
 const baseKo=m=>m.replace(/\s*\(.*?\)/g,"").replace(/\s*\d+세대.*$/,"").replace(/\s*(하이브리드|일렉트릭)$/,"").replace(/^(디 올 뉴|더 올 뉴|올 뉴|베리 뉴|더 뉴|뉴|더|디)\s+/,"").trim();
 cars.forEach(c=>c.base=baseKo(c.model));
 const n=x=>Number(x).toLocaleString("en-US");
 const mil=p=>(p/100).toLocaleString("en-US",{maximumFractionDigits:1});
 const years=[...new Set(cars.map(c=>c.year))].sort((a,b)=>b-a);
-const fuels=[...new Set(cars.map(c=>c.fuel))];
+const fuels=["가솔린","가솔린+전기"].filter(f=>cars.some(c=>c.fuel===f));
 const cnt=b=>cars.filter(c=>!b||c.b===b).length;
 const st={q:"",b:"",m:"",y1:0,y2:0,p1:0,p2:0,k:0,f:new Set(),sort:"new"};
 const usd=x=>"$"+n(x);
 const endT=c=>new Date(c.ends).toLocaleString(UI[L].locale,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-const prH=c=>c.usd?`<strong>${usd(c.usd)}</strong><span>${T(c.auc?"bid":"usdL")}</span>`:`<strong>${mil(c.price)}</strong><span>${T("mil")}</span>`;
+const prH=c=>`<strong>${usd(c.usd)}</strong><span>${T(c.auc?"bid":c.conv?"usdA":"usdL")}</span>`;
 const sellerU=c=>c.phone?"https://wa.me/"+c.phone+"?text="+encodeURIComponent(c.url):c.url;
 const PAGE=24;let shown=PAGE,list=[];
 const o=(v,t)=>`<option value="${esc(v)}">${esc(t??v)}</option>`;
@@ -341,7 +342,6 @@ function applyLang(){
  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===L)));
  $("dx").setAttribute("aria-label",T("close"));
  $("hb").innerHTML=o("",T("bothBrands"))+o("h",T("hyundai"))+o("k",T("kia"));
- $("hp").innerHTML=o("",T("anyBudget"))+[1000,2000,3000,5000,8000].map(v=>o(v,T("upTo",{n:v/100}))).join("");
  $("fy1").innerHTML=o("",T("from"))+[...years].reverse().map(y=>o(y)).join("");$("fy2").innerHTML=o("",T("to"))+years.map(y=>o(y)).join("");
  $("fy1").value=st.y1||"";$("fy2").value=st.y2||"";
  $("fk").innerHTML=o("",T("anyKm"))+[30000,60000,100000,150000].map(v=>o(v,T("lessKm",{n:n(v)}))).join("");$("fk").value=st.k||"";
@@ -352,9 +352,9 @@ function applyLang(){
  feat();render();
 }
 $("kCount").textContent=n(cars.length);$("kH").textContent=n(cnt("h"));$("kK").textContent=n(cnt("k"));
-$("kMin").textContent=cars.length?mil(Math.min(...cars.map(c=>c.price))):"—";
+$("kMin").textContent=cars.length?usd(Math.min(...cars.map(c=>c.price))):"—";
 const featPool=cars.filter(c=>/쏘렌토|스포티지|투싼/.test(c.model)).slice(0,8);let fi=0;
-function feat(){const c=featPool[fi%featPool.length]||cars[0];if(!c)return;$("feat").dataset.i=c.i;$("feat").innerHTML=`<img src="${esc(c.photos[0])}" alt="${esc(name(c))}"><span class="tag">${esc(T("featTag"))}</span><div class="ov"><div><h3>${esc(name(c))}</h3><small>${c.year} · ${n(c.km)} ${T("km")} · ${esc(fuelT(c.fuel))}</small></div><div class="p">${mil(c.price)}<span>${T("mil")}</span></div></div>`}
+function feat(){const c=featPool[fi%featPool.length]||cars[0];if(!c)return;$("feat").dataset.i=c.i;$("feat").innerHTML=`<img src="${esc(c.photos[0])}" alt="${esc(name(c))}"><span class="tag">${esc(T("featTag"))}</span><div class="ov"><div><h3>${esc(name(c))}</h3><small>${c.year} · ${n(c.km)} ${T("km")} · ${esc(fuelT(c.fuel))}</small></div><div class="p">${usd(c.usd)}</div></div>`}
 setInterval(()=>{fi++;feat()},6000);
 $("feat").addEventListener("click",()=>openD(cars[+$("feat").dataset.i]));$("feat").addEventListener("keydown",e=>{if(e.key==="Enter")openD(cars[+$("feat").dataset.i])});
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("ch-favs")||"[]"))}catch(e){}
@@ -369,7 +369,7 @@ function tabs(){
 }
 function filt(){
  const q=st.q.trim().toLowerCase();
- list=cars.filter(c=>(!q||[c.model,c.trim,tr(c.model,"ar"),tr(c.model,"en"),tr(c.trim,"ar"),tr(c.trim,"en"),T(c.b==="h"?"hyundai":"kia")].join(" ").toLowerCase().includes(q))&&(!st.b||c.b===st.b)&&(!st.m||c.base===st.m)&&(!st.y1||c.year>=st.y1)&&(!st.y2||c.year<=st.y2)&&(!st.p1||c.price>=st.p1*100)&&(!st.p2||c.price<=st.p2*100)&&(!st.k||c.km<=st.k)&&(!st.f.size||st.f.has(c.fuel))&&(!st.fav||favs.has(c.id)));
+ list=cars.filter(c=>(!q||[c.model,c.trim,tr(c.model,"ar"),tr(c.model,"en"),tr(c.trim,"ar"),tr(c.trim,"en"),T(c.b==="h"?"hyundai":"kia")].join(" ").toLowerCase().includes(q))&&(!st.b||c.b===st.b)&&(!st.m||c.base===st.m)&&(!st.y1||c.year>=st.y1)&&(!st.y2||c.year<=st.y2)&&(!st.p1||c.price>=st.p1)&&(!st.p2||c.price<=st.p2)&&(!st.k||c.km<=st.k)&&(!st.f.size||st.f.has(c.fuel))&&(!st.fav||favs.has(c.id)));
  list.sort({new:(a,b)=>b.year-a.year||a.km-b.km,cheap:(a,b)=>a.price-b.price,exp:(a,b)=>b.price-a.price,km:(a,b)=>a.km-b.km}[st.sort]);
 }
 const name=c=>brandT(c.b)+" "+tr(c.model);
@@ -397,7 +397,7 @@ const sync=()=>{st.m=$("fb").value;st.y1=+$("fy1").value||0;st.y2=+$("fy2").valu
 $("ff").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const v=b.dataset.v;st.f.has(v)?st.f.delete(v):st.f.add(v);b.setAttribute("aria-pressed",String(st.f.has(v)));render(true)});
 $("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;st.b=t.dataset.b;st.m="";render(true)});
 $("brandChips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;st.m=c.dataset.m;render(true);$("results").scrollIntoView()});
-$("heroSearch").addEventListener("submit",e=>{e.preventDefault();st.q=$("hq").value;st.b=$("hb").value;st.m="";st.p2=+$("hp").value/100||0;$("fp2").value=st.p2||"";render(true);$("results").scrollIntoView()});
+$("heroSearch").addEventListener("submit",e=>{e.preventDefault();st.q=$("hq").value;st.b=$("hb").value;st.m="";render(true);$("results").scrollIntoView()});
 $("act").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
  if(k.startsWith("f:")){st.f.delete(k.slice(2));document.querySelector(`#ff [data-v="${CSS.escape(k.slice(2))}"]`)?.setAttribute("aria-pressed","false")}
  else{st[k]=k==="q"||k==="m"?"":0;const m={y1:"fy1",y2:"fy2",p1:"fp1",p2:"fp2",k:"fk",q:"hq"};if(m[k])$(m[k]).value=""}render(true)});
