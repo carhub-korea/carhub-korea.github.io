@@ -315,9 +315,9 @@ const bk=m=>/쏘렌토/.test(m)?"S":/스포티지/.test(m)?"P":/투싼/.test(m)?
 const encK=new Set(cars.map(c=>bk(c.model)+c.year+"_"+c.km));
 const exAdd=(rows,src,url,img,phone)=>(rows||[]).forEach(([id,b,model,trim,fuel,year,km,u,ph])=>encK.has(bk(model)+year+"_"+km)||cars.push({i:cars.length,id:src[0]+id,b,model,trim,fuel,year:+year,km,usd:u,price:Math.round(u*KRW/10000),city:"",src,url:url(id),phone,photos:(Array.isArray(ph[1])?ph[1].map(x=>ph[0]+"/"+x):ph).map(img)}));
 exAdd(EX.ab,"Autobell Global",id=>"https://www.autobellglobal.com/usedcar/info/"+id,p=>p,"821086770384");
-cars.forEach(c=>{if(c.src==="Autobell Global"&&/img\.kcar\.com/.test(c.photos[0]))c.photos=["img/kc/"+c.id.slice(1)+".jpg"]});
-exAdd(EX.aw,"Autowini",id=>"https://www.autowini.com/items/"+id,p=>"img/aw/"+p+".jpg");
-(EX.kc||[]).forEach(([id,b,model,trim,fuel,year,km,prc,city,ph])=>encK.has(bk(model)+year+"_"+km)||cars.push({i:cars.length,id:"K"+id,b,model,trim,fuel,year:+year,km,price:prc,city,src:"Kcar",url:"https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd="+id,phone:ph||undefined,photos:["img/kc/"+id+".jpg"]}));
+cars.forEach(c=>{if(c.src==="Autobell Global"&&/img\.kcar\.com/.test(c.photos[0]))c.photos=["img/kc/"+c.id.slice(1)+".webp"]});
+exAdd(EX.aw,"Autowini",id=>"https://www.autowini.com/items/"+id,p=>"img/aw/"+p+".webp");
+(EX.kc||[]).forEach(([id,b,model,trim,fuel,year,km,prc,city,ph])=>encK.has(bk(model)+year+"_"+km)||cars.push({i:cars.length,id:"K"+id,b,model,trim,fuel,year:+year,km,price:prc,city,src:"Kcar",url:"https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd="+id,phone:ph||undefined,photos:["img/kc/"+id+".webp"]}));
 // كل الأسعار بالدولار (Encar بيتحوّل من الوون بسعر تقريبي)
 cars.forEach(c=>{if(c.usd==null){c.usd=Math.round(c.price*10000/KRW/10)*10;c.conv=1}c.price=c.usd});
 // بنزين وهايبرد بس
@@ -414,7 +414,8 @@ $("openF").addEventListener("click",()=>openF(true));$("closeF").addEventListene
 $("theme").addEventListener("click",()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("ch-theme",t)}catch(e){}});
 $("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;try{localStorage.setItem("ch-lang",L)}catch(e){}applyLang()});
 const grid=$("grid");
-grid.addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG")im.style.opacity=".2"},true);
+// لو الصورة WebP لسه متحدّثتش، اعرض النسخة القديمة JPG
+document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG")return;if(/img\/(aw|kc)\/[^/]+\.webp$/.test(im.getAttribute("src")||"")){im.src=im.getAttribute("src").replace(/\.webp$/,".jpg");return}if(im.closest&&im.closest("#grid"))im.style.opacity=".2"},true);
 function step(ph,d){const c=cars[+ph.closest(".car").dataset.i];const k=(+ph.dataset.k+d+c.photos.length)%c.photos.length;ph.dataset.k=k;ph.querySelector("img").src=c.photos[k];ph.querySelector(".n").textContent=(k+1)+"/"+c.photos.length}
 grid.addEventListener("click",e=>{const fv=e.target.closest(".fav");if(fv){e.stopPropagation();const c=cars[+fv.closest(".car").dataset.i];favs.has(c.id)?favs.delete(c.id):favs.add(c.id);fv.setAttribute("aria-pressed",String(favs.has(c.id)));saveFav();if(st.fav)render();return}const nv=e.target.closest(".nav");if(nv){e.stopPropagation();step(nv.parentNode,nv.classList.contains("next")?1:-1);return}if(e.target.closest("a"))return;const el=e.target.closest(".car");if(el)openD(cars[+el.dataset.i])});
 grid.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("car"))openD(cars[+e.target.dataset.i])});

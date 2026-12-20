@@ -118,10 +118,14 @@ def assemble():
 
 
 def plan():
+    big = lambda u: u.replace("https://img.kcar.com", "").replace("/kcarM_", "/kcar_").replace("/logo/close_330_hq.jpg", "/main/main780.jpg")
     res, out = assemble()
-    need_aw = [[x["row"][0], x["img"]] for x in out["aw"] if not os.path.exists(f"{ROOT}/img/aw/{x['row'][0]}.jpg")]
-    need_kc = [[x["row"][0], x["img"].replace("https://img.kcar.com", "")] for x in out["kc"] if not os.path.exists(f"{ROOT}/img/kc/{x['row'][0]}.jpg")]
-    need_kc += [[x["row"][0], x["img"].replace("https://img.kcar.com", "")] for x in out["ab"] if x["img"] and not os.path.exists(f"{ROOT}/img/kc/{x['row'][0]}.jpg")]
+    need_aw = [[x["row"][0], x["img"]] for x in out["aw"] if not os.path.exists(f"{ROOT}/img/aw/{x['row'][0]}.webp")]
+    need_kc = [[x["row"][0], big(x["img"])] for x in out["kc"] if not os.path.exists(f"{ROOT}/img/kc/{x['row'][0]}.webp")]
+    need_kc += [[x["row"][0], big(x["img"])] for x in out["ab"] if x["img"] and not os.path.exists(f"{ROOT}/img/kc/{x['row'][0]}.webp")]
+    nojpg = lambda sub: (lambda x: not os.path.exists(f"{ROOT}/img/{sub}/{x[0]}.jpg"))
+    need_aw = (sorted(need_aw, key=nojpg("aw"), reverse=True))[:300]
+    need_kc = (sorted(need_kc, key=nojpg("kc"), reverse=True))[:300]
     json.dump(need_aw, open("/tmp/need_aw.json", "w"), separators=(",", ":"))
     json.dump(need_kc, open("/tmp/need_kc.json", "w"), separators=(",", ":"))
     print("need photos: autowini", len(need_aw), "kcar", len(need_kc))
@@ -135,18 +139,18 @@ def photos(files):
             continue
         for i, b64 in d["ph"].items():
             raw = base64.b64decode(b64)
-            if raw[:2] != b"\xff\xd8":
+            if raw[:4] != b"RIFF":
                 continue
             sub = "kc" if i.startswith(("EC", "KV")) else "aw"
             os.makedirs(f"{ROOT}/img/{sub}", exist_ok=True)
-            open(f"{ROOT}/img/{sub}/{i}.jpg", "wb").write(raw)
+            open(f"{ROOT}/img/{sub}/{i}.webp", "wb").write(raw)
             n += 1
     print("saved", n)
 
 
 def build():
     res, out = assemble()
-    has = lambda sub, i: os.path.exists(f"{ROOT}/img/{sub}/{i}.jpg")
+    has = lambda sub, i: os.path.exists(f"{ROOT}/img/{sub}/{i}.webp") or os.path.exists(f"{ROOT}/img/{sub}/{i}.jpg")
     res["aw"] = [r for r in res["aw"] if has("aw", r[0])]
     res["kc"] = [r for r in res["kc"] if has("kc", r[0])]
     res["ab"] = [r for r in res["ab"] if "img.kcar.com" not in r[8][0] or has("kc", r[0])]
@@ -156,8 +160,9 @@ def build():
     keep = {"aw": {r[0] for r in res["aw"]}, "kc": {r[0] for r in res["kc"]} | {r[0] for r in res["ab"]}}
     gone = 0
     for sub in ("aw", "kc"):
-        for f in glob.glob(f"{ROOT}/img/{sub}/*.jpg"):
-            if os.path.basename(f)[:-4] not in keep[sub]:
+        for f in glob.glob(f"{ROOT}/img/{sub}/*.webp") + glob.glob(f"{ROOT}/img/{sub}/*.jpg"):
+            i, ext = os.path.splitext(os.path.basename(f))
+            if i not in keep[sub] or (ext == ".jpg" and os.path.exists(f"{ROOT}/img/{sub}/{i}.webp")):
                 os.remove(f); gone += 1
     # Auctionwini
     raw = json.load(open(RAW)) if os.path.exists(RAW) else {}
