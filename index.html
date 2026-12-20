@@ -318,6 +318,8 @@ exAdd(EX.ab,"Autobell Global",id=>"https://www.autobellglobal.com/usedcar/info/"
 exAdd(EX.aw,"Autowini",id=>"https://www.autowini.com/items/"+id,p=>"img/aw/"+p+".jpg");
 // كل الأسعار بالدولار (Encar بيتحوّل من الوون بسعر تقريبي)
 cars.forEach(c=>{if(c.usd==null){c.usd=Math.round(c.price*10000/KRW/10)*10;c.conv=1}c.price=c.usd});
+// بنزين وهايبرد بس
+for(let k=cars.length-1;k>=0;k--)if(!["가솔린","가솔린+전기"].includes(cars[k].fuel))cars.splice(k,1);cars.forEach((c,k)=>c.i=k);
 const baseKo=m=>m.replace(/\s*\(.*?\)/g,"").replace(/\s*\d+세대.*$/,"").replace(/\s*(하이브리드|일렉트릭)$/,"").replace(/^(디 올 뉴|더 올 뉴|올 뉴|베리 뉴|더 뉴|뉴|더|디)\s+/,"").trim();
 cars.forEach(c=>c.base=baseKo(c.model));
 const n=x=>Number(x).toLocaleString("en-US");

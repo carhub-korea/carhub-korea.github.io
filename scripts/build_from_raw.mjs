@@ -9,7 +9,7 @@ const BK = { "현대": "h", "기아": "k" };
 const photoPack = ps => { const b = ps[0].replace(/_\d+$/, ""); return ps.every(p => p.startsWith(b + "_")) ? [b, ps.map(p => p.slice(b.length + 1))] : ps; };
 const seen = new Set(), rows = [];
 for (const [id, mk, model, badge, bd, fuel, year, km, price, city, ph] of raw) {
-  if (!BK[mk] || !ALLOW.test(model) || +year < MIN_YEAR || SKIP.test(model + " " + badge + " " + (bd || "")) || !ph.length || !price || price >= 9999 || seen.has(ph[0])) continue;
+  if (!BK[mk] || !ALLOW.test(model) || +year < MIN_YEAR || SKIP.test(model + " " + badge + " " + (bd || "")) || !["가솔린","가솔린+전기"].includes(fuel) || !ph.length || !price || price >= 9999 || seen.has(ph[0])) continue;
   seen.add(ph[0]);
   rows.push([id, BK[mk], model, (badge + " " + (bd || "")).trim(), fuel, +year, km, price, city, photoPack(ph.map(p => p.replace("/carpicture", "").replace(/\.jpg$/, "")))]);
 }
