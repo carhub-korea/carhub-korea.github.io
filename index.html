@@ -288,7 +288,7 @@ dialog::backdrop{background:#05070bcc;backdrop-filter:blur(3px)}
   <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
   <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
 </div></section>
-<footer><div class="wrap"><div class="cols"><div><a class="logo" href="#">CarHub <b>Korea</b></a><p data-t="foot"></p></div><div><h4 data-t="fBrowse"></h4><a href="#results" data-t="all"></a><a href="#brands" data-t="hyundai" id="fH"></a><a href="#brands" data-t="kia" id="fK"></a></div><div><h4 data-t="fHelp"></h4><a href="#how" data-t="navHow"></a><a href="#faq" data-t="navFaq"></a><a href="https://www.encar.com" target="_blank" rel="noopener">Encar</a><a href="https://buyer.auctionwini.com" target="_blank" rel="noopener">Auctionwini</a><a href="https://www.autowini.com" target="_blank" rel="noopener">Autowini</a><a href="https://www.autobellglobal.com" target="_blank" rel="noopener">Autobell Global</a></div></div><div class="bot"><span>© 2026 CarHub Korea</span><span id="upd"></span></div></div></footer>
+<footer><div class="wrap"><div class="cols"><div><a class="logo" href="#">CarHub <b>Korea</b></a><p data-t="foot"></p></div><div><h4 data-t="fBrowse"></h4><a href="#results" data-t="all"></a><a href="#brands" data-t="hyundai" id="fH"></a><a href="#brands" data-t="kia" id="fK"></a></div><div><h4 data-t="fHelp"></h4><a href="#how" data-t="navHow"></a><a href="#faq" data-t="navFaq"></a><a href="https://www.encar.com" target="_blank" rel="noopener">Encar</a><a href="https://buyer.auctionwini.com" target="_blank" rel="noopener">Auctionwini</a><a href="https://www.autowini.com" target="_blank" rel="noopener">Autowini</a><a href="https://www.autobellglobal.com" target="_blank" rel="noopener">Autobell Global</a><a href="https://www.kcar.com" target="_blank" rel="noopener">Kcar</a></div></div><div class="bot"><span>© 2026 CarHub Korea</span><span id="upd"></span></div></div></footer>
 <dialog id="dlg"><div class="md"><div class="mg"><button class="x" id="dx">✕</button><img class="big" id="dImg" alt=""><div class="th" id="dTh"></div></div><div class="mi" id="dInfo"></div></div></dialog>
 <script>{const v=Math.floor(Date.now()/60000);document.write('<script src="i18n.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script><script src="data_aw.js?v='+v+'"><\/script><script src="data_ext.js?v='+v+'"><\/script>')}</script>
 <script>
@@ -315,7 +315,9 @@ const bk=m=>/쏘렌토/.test(m)?"S":/스포티지/.test(m)?"P":/투싼/.test(m)?
 const encK=new Set(cars.map(c=>bk(c.model)+c.year+"_"+c.km));
 const exAdd=(rows,src,url,img,phone)=>(rows||[]).forEach(([id,b,model,trim,fuel,year,km,u,ph])=>encK.has(bk(model)+year+"_"+km)||cars.push({i:cars.length,id:src[0]+id,b,model,trim,fuel,year:+year,km,usd:u,price:Math.round(u*KRW/10000),city:"",src,url:url(id),phone,photos:(Array.isArray(ph[1])?ph[1].map(x=>ph[0]+"/"+x):ph).map(img)}));
 exAdd(EX.ab,"Autobell Global",id=>"https://www.autobellglobal.com/usedcar/info/"+id,p=>p,"821086770384");
+cars.forEach(c=>{if(c.src==="Autobell Global"&&/img\.kcar\.com/.test(c.photos[0]))c.photos=["img/kc/"+c.id.slice(1)+".jpg"]});
 exAdd(EX.aw,"Autowini",id=>"https://www.autowini.com/items/"+id,p=>"img/aw/"+p+".jpg");
+(EX.kc||[]).forEach(([id,b,model,trim,fuel,year,km,prc,city,ph])=>encK.has(bk(model)+year+"_"+km)||cars.push({i:cars.length,id:"K"+id,b,model,trim,fuel,year:+year,km,price:prc,city,src:"Kcar",url:"https://www.kcar.com/bc/detail/carInfoDtl?i_sCarCd="+id,phone:ph||undefined,photos:["img/kc/"+id+".jpg"]}));
 // كل الأسعار بالدولار (Encar بيتحوّل من الوون بسعر تقريبي)
 cars.forEach(c=>{if(c.usd==null){c.usd=Math.round(c.price*10000/KRW/10)*10;c.conv=1}c.price=c.usd});
 // بنزين وهايبرد بس
