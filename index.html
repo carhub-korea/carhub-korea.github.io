@@ -192,6 +192,7 @@ dialog::backdrop{background:#05070bcc;backdrop-filter:blur(3px)}
 .mi{padding:28px;display:flex;flex-direction:column;gap:12px}
 .mi h3{font-size:25px}.mi .pr strong{font-size:32px}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:4px 0}
+.dsc{margin:2px 0;line-height:1.75;font-size:14.5px}.dsc h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.opts span{background:var(--chipA);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
 .specs div{background:var(--card);padding:11px 13px}.specs dt{font-size:12.5px;color:var(--mute)}.specs dd{margin:0;font-weight:600}
 .x{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fffffff0;color:#0d1117;font-size:18px;cursor:pointer;z-index:2}
 [dir=ltr] .x{left:auto;right:12px}
@@ -323,9 +324,9 @@ exAdd(EX.aw,"Autowini",id=>"https://www.autowini.com/items/"+id,p=>"img/aw/"+p+"
 // كل الأسعار بالدولار (Encar بيتحوّل من الوون بسعر تقريبي)
 cars.forEach(c=>{if(c.usd==null){c.usd=Math.round(c.price*10000/KRW/10)*10;c.conv=1}c.price=c.usd});
 // بنزين وهايبرد بس
-// القايمة الموحّدة (7 صور لكل سيارة بجودة عالية)
+// القايمة الموحّدة (من 7 لـ 15 صورة لكل سيارة + وصف مختصر)
 if(window.CARHUB_ALL){const P={E:p=>"https://ci.encar.com/carpicture"+p+"?impolicy=heightRate&rh=720&cw=1080&ch=720&cg=Center",K:p=>"https://cpo-cdn.kia.com/public/product/merchandising/"+p,H:p=>"https://certified-static.hyundai.com/contents/goods/shootConts/tobepic/02/"+p,A:p=>"https://cdn.autobellglobal.com/images/"+p,L:p=>"img/"+p,U:p=>p};
- cars.splice(0,cars.length,...window.CARHUB_ALL.cars.map(([id,src,b,model,ar,en,ko,fuel,year,km,usd,phone,url,ph])=>({id,src,b,model,trim:"",nm:{ar,en,ko},fuel,year,km,usd,price:usd,conv:src!=="Autobell Global",city:"",phone,url,photos:ph.map(x=>P[x[0]](x.slice(1)))})))}
+ cars.splice(0,cars.length,...window.CARHUB_ALL.cars.map(([id,src,b,model,ar,en,ko,fuel,year,km,usd,phone,url,ph,d])=>({id,src,b,model,trim:"",nm:{ar,en,ko},fuel,year,km,usd,price:usd,conv:src!=="Autobell Global",city:"",phone,url,d,photos:ph.map(x=>P[x[0]](x.slice(1)))})))}
 for(let k=cars.length-1;k>=0;k--)if(!["가솔린","가솔린+전기"].includes(cars[k].fuel))cars.splice(k,1);cars.forEach((c,k)=>c.i=k);
 const baseKo=m=>m.replace(/\s*\(.*?\)/g,"").replace(/\s*\d+세대.*$/,"").replace(/\s*(하이브리드|일렉트릭)$/,"").replace(/^(디 올 뉴|더 올 뉴|올 뉴|베리 뉴|더 뉴|뉴|더|디)\s+/,"").trim();
 cars.forEach(c=>c.base=baseKo(c.model));
@@ -446,13 +447,26 @@ function step(ph,d){const c=cars[+ph.closest(".car").dataset.i];const k=(+ph.dat
 grid.addEventListener("click",e=>{const fv=e.target.closest(".fav");if(fv){e.stopPropagation();const c=cars[+fv.closest(".car").dataset.i];favs.has(c.id)?favs.delete(c.id):favs.add(c.id);fv.setAttribute("aria-pressed",String(favs.has(c.id)));saveFav();if(st.fav)render();return}const nv=e.target.closest(".nav");if(nv){e.stopPropagation();step(nv.parentNode,nv.classList.contains("next")?1:-1);return}if(e.target.closest("a"))return;const el=e.target.closest(".car");if(el)openD(cars[+el.dataset.i])});
 grid.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("car"))openD(cars[+e.target.dataset.i])});
 const dlg=$("dlg");
+// الوصف المختصر (من بيانات الإعلان الأصلي)
+const DSC={
+ ar:{h:"وصف السيارة",col:{white:"أبيض",black:"أسود",silver:"فضي",gray:"رمادي",blue:"أزرق",red:"أحمر",brown:"بني",green:"أخضر",beige:"بيج",gold:"ذهبي",orange:"برتقالي",yellow:"أصفر"},
+  o:{sun:"فتحة سقف",nav:"شاشة ملاحة",leather:"فرش جلد",hseat:"تدفئة كراسي",vseat:"تهوية كراسي",pseat:"كراسي كهربا",skey:"مفتاح ذكي",rcam:"كاميرا خلفية",av360:"كاميرا 360",psens:"حساسات ركن",hud:"شاشة على الزجاج (HUD)",trunk:"شنطة كهربا",acon:"تكييف أوتوماتيك",led:"فوانيس LED",hwheel:"تدفئة الدركسيون",wchg:"شاحن لاسلكي",scc:"مثبت سرعة ذكي",bsd:"تحذير النقطة العمياء",hipass:"جهاز Hi-pass"},
+  s:(c,d)=>{const a=[`${brandT(c.b)} ${M(c)} موديل ${c.year}، ماشية ${n(c.km)} كم`];if(d[0])a.push(`لونها ${DSC.ar.col[d[0]]}`);if(d[1])a.push(`محرك ${n(d[1])} سي سي`);if(d[2])a.push(`${d[2]} مقاعد`);return a.join("، ")+"."},ol:"أهم التجهيزات"},
+ en:{h:"About this car",col:{white:"white",black:"black",silver:"silver",gray:"gray",blue:"blue",red:"red",brown:"brown",green:"green",beige:"beige",gold:"gold",orange:"orange",yellow:"yellow"},
+  o:{sun:"Sunroof",nav:"Navigation",leather:"Leather seats",hseat:"Heated seats",vseat:"Ventilated seats",pseat:"Power seats",skey:"Smart key",rcam:"Rear camera",av360:"360° camera",psens:"Parking sensors",hud:"Head-up display",trunk:"Power tailgate",acon:"Automatic A/C",led:"LED headlights",hwheel:"Heated steering wheel",wchg:"Wireless charging",scc:"Smart cruise control",bsd:"Blind-spot warning",hipass:"Hi-pass"},
+  s:(c,d)=>{const a=[`${c.year} ${brandT(c.b)} ${M(c)} with ${n(c.km)} km`];if(d[0])a.push(`${DSC.en.col[d[0]]} paint`);if(d[1])a.push(`${n(d[1])} cc engine`);if(d[2])a.push(`${d[2]} seats`);return a.join(", ")+"."},ol:"Key features"},
+ ko:{h:"차량 소개",col:{white:"흰색",black:"검정색",silver:"은색",gray:"회색",blue:"파란색",red:"빨간색",brown:"갈색",green:"녹색",beige:"베이지",gold:"금색",orange:"주황색",yellow:"노란색"},
+  o:{sun:"선루프",nav:"내비게이션",leather:"가죽시트",hseat:"열선시트",vseat:"통풍시트",pseat:"전동시트",skey:"스마트키",rcam:"후방카메라",av360:"360도 어라운드 뷰",psens:"주차감지센서",hud:"HUD",trunk:"전동 트렁크",acon:"자동 에어컨",led:"LED 헤드램프",hwheel:"열선 스티어링 휠",wchg:"무선충전",scc:"스마트 크루즈 컨트롤",bsd:"후측방 경보",hipass:"하이패스"},
+  s:(c,d)=>{const a=[`${c.year}년식 ${brandT(c.b)} ${M(c)}, 주행 ${n(c.km)}km`];if(d[0])a.push(`${DSC.ko.col[d[0]]}`);if(d[1])a.push(`배기량 ${n(d[1])}cc`);if(d[2])a.push(`${d[2]}인승`);return a.join(", ")+"."},ol:"주요 옵션"}};
+function descH(c){const d=c.d;if(!d)return"";const X=DSC[L]||DSC.ar;const os=(d[3]||"").split(" ").filter(k=>X.o[k]);return `<div class="dsc"><h4>${X.h}</h4><p style="margin:0">${esc(X.s(c,d))}</p>${os.length?`<div class="opts" aria-label="${X.ol}">${os.map(k=>`<span>${esc(X.o[k])}</span>`).join("")}</div>`:""}</div>`}
+
 function openD(c){
  const big=$("dImg");big.src=c.photos[0];big.alt=name(c);
  $("dTh").innerHTML=c.photos.length>1?c.photos.map((p,i)=>`<img src="${esc(p)}" alt="${i+1}" aria-current="${i===0}">`).join(""):"";
  $("dInfo").innerHTML=`<span class="badge" style="align-self:flex-start;background:var(--chipA);border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700">${esc(brandT(c.b))}</span><h3>${esc(name(c))}</h3><div class="trim" style="white-space:normal">${esc(TR(c))}</div>
  <div class="pr">${prH(c)}</div>${c.auc?`<div class="trim">${T("aucEnds",{t:endT(c)})}</div>`:""}
  <dl class="specs"><div><dt>${T("dYear")}</dt><dd>${c.year}</dd></div><div><dt>${T("dKm")}</dt><dd>${n(c.km)} ${T("km")}</dd></div><div><dt>${T("dFuel")}</dt><dd>${esc(fuelT(c.fuel))}</dd></div><div><dt>${T("dPlace")}</dt><dd>${esc(cityT(c.city))}</dd></div></dl>
- <p class="ddesc">${esc(DESC(c))}</p>
+ ${c.d?descH(c):`<p class="ddesc">${esc(DESC(c))}</p>`}
  <div class="acts" style="margin-top:8px"><a class="btn b1" href="${esc(sellerU(c))}" target="_blank" rel="noopener">${T("seller")}</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">${T("orig")}</a></div>
  <p class="meta" style="margin:0">${c.auc?T("dNoteA"):c.src?T("dNoteX",{s:c.src}):T("dNote")}</p>`;
  dlg.showModal();
