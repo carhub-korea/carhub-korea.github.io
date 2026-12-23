@@ -229,6 +229,8 @@ dialog::backdrop{background:#05070bcc;backdrop-filter:blur(3px)}
 .bar h2{font-size:26px}
 .how{background:var(--bg);border:0}
 .steps div{background:var(--card)}
+.desc{margin:8px 0 0;font-size:13px;line-height:1.65;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ddesc{margin:4px 0 0;font-size:14.5px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -381,10 +383,30 @@ function filt(){
  list.sort({new:(a,b)=>b.year-a.year||a.km-b.km,cheap:(a,b)=>a.price-b.price,exp:(a,b)=>b.price-a.price,km:(a,b)=>a.km-b.km}[st.sort]);
 }
 const name=c=>brandT(c.b)+" "+M(c);
+const DESC=(()=>{
+const TR=[['Signature Gravity','سيجنتشر جرافيتي','Signature Gravity','시그니처 그래비티'],['Noblesse Gravity','نوبليس جرافيتي','Noblesse Gravity','노블레스 그래비티'],['Signature','سيجنتشر','Signature','시그니처'],['Noblesse','نوبليس','Noblesse','노블레스'],['Prestige','بريستيج','Prestige','프레스티지'],['Gravity','جرافيتي','Gravity','그래비티'],['X Line','إكس لاين','X-Line','X-Line'],['X-Line','إكس لاين','X-Line','X-Line'],['N Line','إن لاين','N Line','N Line'],['N-Line','إن لاين','N Line','N Line'],['Inspiration','إنسبيريشن','Inspiration','인스퍼레이션'],['Premium','بريميوم','Premium','프리미엄'],['Modern','مودرن','Modern','모던'],['H Pick','إتش بيك','H-Pick','H-Pick'],['H-Pick','إتش بيك','H-Pick','H-Pick'],['Exclusive','إكسكلوسيف','Exclusive','익스클루시브'],['Trendy','تريندي','Trendy','트렌디'],['30th','إصدار الـ30 سنة','30th Anniversary','30주년'],['30주년','إصدار الـ30 سنة','30th Anniversary','30주년']];
+const FAMN={Sorento:['سورينتو','Sorento','쏘렌토'],Sportage:['سبورتاج','Sportage','스포티지'],Tucson:['توسان','Tucson','투싼']};
+const S={ar:{gen:(m,y)=>`${m} موديل ${y}`,km:k=>k<1000?'شبه زيرو، ماشية أقل من 1,000 كم':k<15000?`مشي قليل جدًا (${k.toLocaleString('en-US')} كم)`:k<40000?`ماشية ${k.toLocaleString('en-US')} كم بس`:`ماشية ${k.toLocaleString('en-US')} كم`,eng:{h:'موتور 1.6 تيربو هايبرد (بنزين + كهرباء) موفّر جدًا في البنزين',t25:'موتور 2.5 تيربو بنزين قوي',g25:'موتور 2.5 بنزين',t16:'موتور 1.6 تيربو بنزين',g16:'موتور 1.6 بنزين',g20:'موتور 2.0 بنزين'},d4:'دفع رباعي (4WD)',d2:'دفع أمامي (2WD)',trim:t=>`فئة ${t}`,src:{'Kia Certified':'سيارة مستعملة معتمدة من كيا الرسمي في كوريا، ومفحوصة من الوكيل.','Hyundai Certified':'سيارة مستعملة معتمدة من هيونداي الرسمي في كوريا، ومفحوصة من الوكيل.','Autobell Global':'معروضة للتصدير على أوتوبيل جلوبال (تبع هيونداي جلوفيس)، وتقدر تكلم البايع على الواتساب.','Encar':'معروضة للبيع على إنكار، أكبر موقع سيارات مستعملة في كوريا.','Kcar':'معروضة للبيع على كي كار، من أكبر شركات السيارات المستعملة في كوريا.'},pl:p=>`السعر حوالي $${p} داخل كوريا، من غير الشحن والجمارك.`,pf:p=>`السعر $${p} FOB (تسليم الميناء في كوريا)، من غير الشحن والجمارك.`,end:'كل الصور والتفاصيل في الإعلان الأصلي.',sep:'، ',dot:'. '},
+en:{gen:(m,y)=>`${y} ${m}`,km:k=>k<1000?'nearly new, under 1,000 km':k<15000?`very low mileage (${k.toLocaleString('en-US')} km)`:`${k.toLocaleString('en-US')} km on the clock`,eng:{h:'Fuel-saving 1.6 turbo hybrid engine',t25:'2.5 turbo gasoline engine',g25:'2.5 gasoline engine',t16:'1.6 turbo gasoline engine',g16:'1.6 gasoline engine',g20:'2.0 gasoline engine'},d4:'4WD',d2:'2WD',trim:t=>`${t} trim`,src:{'Kia Certified':'Kia Certified Pre-Owned car, inspected by the dealer in Korea.','Hyundai Certified':'Hyundai Certified Pre-Owned car, inspected by the dealer in Korea.','Autobell Global':'Listed for export on Autobell Global (Hyundai Glovis); you can reach the seller on WhatsApp.','Encar':'Listed for sale on Encar, Korea\'s largest used-car marketplace.','Kcar':'Listed for sale on K Car, one of Korea\'s largest used-car dealers.'},pl:p=>`Price about $${p} in Korea, before shipping and customs.`,pf:p=>`Price $${p} FOB (Korean port), before shipping and customs.`,end:'See the original ad for all photos and details.',sep:', ',dot:'. '},
+ko:{gen:(m,y)=>`${y}년식 ${m}`,km:k=>`주행거리 ${k.toLocaleString('ko-KR')}km`,eng:{h:'1.6 터보 하이브리드',t25:'2.5 가솔린 터보',g25:'2.5 가솔린',t16:'1.6 가솔린 터보',g16:'1.6 가솔린',g20:'2.0 가솔린'},d4:'4WD',d2:'2WD',trim:t=>`${t} 트림`,src:{'Kia Certified':'기아 인증중고차로 제조사 점검을 거친 차량입니다.','Hyundai Certified':'현대 인증중고차로 제조사 점검을 거친 차량입니다.','Autobell Global':'오토벨 글로벌(현대글로비스) 수출 매물이며 판매자와 WhatsApp으로 연락할 수 있습니다.','Encar':'국내 최대 중고차 사이트 엔카의 판매 매물입니다.','Kcar':'케이카 직영 판매 매물입니다.'},pl:p=>`가격은 약 $${p}(국내 가격, 운송·통관 비용 별도)입니다.`,pf:p=>`가격은 $${p} FOB(운송·통관 비용 별도)입니다.`,end:'자세한 사진과 정보는 원본 광고에서 확인하세요.',sep:', ',dot:'. '}};
+return c=>{const s=S[L]||S.ar,en=(c.nm&&c.nm.en)||'',e=' '+en+' ',LI=L==='en'?2:L==='ko'?3:1;
+ const eng=/hybrid|HEV/i.test(e)||c.fuel==='가솔린+전기'?'h':/2\.5\s?T\b|2\.5 Gasoline Turbo|2\.5 Turbo/i.test(e)?'t25':/2\.5/.test(e)?'g25':/1\.6 (Gasoline )?Turbo|1\.6 T-GDi/i.test(e)?'t16':/2\.0/.test(e)?'g20':'g16';
+ const d=/4WD|AWD/i.test(e)?s.d4:/2WD/i.test(e)?s.d2:'';
+ const tr=TR.find(x=>e.includes(' '+x[0]+' ')||e.includes(' '+x[0]+')')||(c.model_ko||'').includes(x[0]));
+ const fk=Object.keys(FAMN).find(k=>en.includes(k)||(c.model||'').includes(FAMN[k][2]));const fam=fk?FAMN[fk][LI-1]:'';const mk=brandT(c.b);
+ const a=[s.gen(mk+' '+fam,c.year)+s.sep+s.km(c.km||0)];
+ a.push([s.eng[eng],d,tr?s.trim(tr[LI]):''].filter(Boolean).join(s.sep));
+ a.push((s.src[c.source]||'').replace(/\.$/,''));
+ if(c.usd)a.push((c.src!=='Autobell Global'?s.pl:s.pf)(c.usd.toLocaleString('en-US')).replace(/\.$/,''));
+ a.push(s.end.replace(/\.$/,''));
+ return a.filter(Boolean).join(s.dot)+'.';};
+})();
+
 const card=c=>`<article class="car" data-i="${c.i}" tabindex="0" aria-label="${esc(name(c))}">
 <div class="ph" data-k="0"><img src="${esc(c.photos[0])}" alt="${esc(name(c))}" loading="lazy">${c.auc?`<div class="badges"><span class="bdg">${T("auc")}</span></div>`:c.km<30000?`<div class="badges"><span class="bdg">${T("bLowKm")}</span></div>`:c.year>=2024?`<div class="badges"><span class="bdg">${T("bNew")}</span></div>`:""}<button class="fav" type="button" aria-pressed="${favs.has(c.id)}" aria-label="${T("favs")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9.3-8.6C1.2 8.6 2.9 5 6.4 5c2 0 3.3 1.1 4.1 2.3h3C14.3 6.1 15.6 5 17.6 5c3.5 0 5.2 3.6 3.7 6.4C19 15.6 12 20 12 20z"/></svg></button>${c.photos.length>1?`<span class="n">1/${c.photos.length}</span><button class="nav prev" type="button" aria-label="${T("prev")}">‹</button><button class="nav next" type="button" aria-label="${T("next")}">›</button>`:""}</div>
 <div class="cb"><div class="kick">${esc(brandT(c.b))} · ${c.year}${c.src?" · "+esc(c.src):""}</div><h3>${esc(M(c))}</h3><div class="trim">${esc(TR(c))||"&nbsp;"}</div>
 <ul class="specl"><li>${n(c.km)} ${T("km")}</li><li>${esc(fuelT(c.fuel))}</li><li>${esc(cityT(c.city))}</li></ul>
+<p class="desc">${esc(DESC(c))}</p>
 <div class="pr">${prH(c)}</div>${c.auc?`<div class="trim">${T("aucEnds",{t:endT(c)})}</div>`:""}
 <div class="acts"><a class="btn b1" href="${esc(sellerU(c))}" target="_blank" rel="noopener">${T("seller")}</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">${T("orig")}</a></div></div></article>`;
 function chips(){
@@ -430,6 +452,7 @@ function openD(c){
  $("dInfo").innerHTML=`<span class="badge" style="align-self:flex-start;background:var(--chipA);border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:700">${esc(brandT(c.b))}</span><h3>${esc(name(c))}</h3><div class="trim" style="white-space:normal">${esc(TR(c))}</div>
  <div class="pr">${prH(c)}</div>${c.auc?`<div class="trim">${T("aucEnds",{t:endT(c)})}</div>`:""}
  <dl class="specs"><div><dt>${T("dYear")}</dt><dd>${c.year}</dd></div><div><dt>${T("dKm")}</dt><dd>${n(c.km)} ${T("km")}</dd></div><div><dt>${T("dFuel")}</dt><dd>${esc(fuelT(c.fuel))}</dd></div><div><dt>${T("dPlace")}</dt><dd>${esc(cityT(c.city))}</dd></div></dl>
+ <p class="ddesc">${esc(DESC(c))}</p>
  <div class="acts" style="margin-top:8px"><a class="btn b1" href="${esc(sellerU(c))}" target="_blank" rel="noopener">${T("seller")}</a><a class="btn b2" href="${esc(c.url)}" target="_blank" rel="noopener">${T("orig")}</a></div>
  <p class="meta" style="margin:0">${c.auc?T("dNoteA"):c.src?T("dNoteX",{s:c.src}):T("dNote")}</p>`;
  dlg.showModal();

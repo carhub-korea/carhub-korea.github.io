@@ -1,4 +1,4 @@
-"""تحديث data_all.js (كل عربيات CarHub Korea، 7 صور لكل عربية).
+"""تحديث data_all.js (كل عربيات CarHub Korea، من 7 لحد 15 صورة لكل عربية).
 
 الاستخدام:  python3 scripts/update_all.py [--dry] <ملف_مصدر.json> ...
 كل ملف مصدر:
@@ -6,7 +6,7 @@
    "complete": true/false,   # true = اللستة كاملة، فأي عربية من المصدر ده مش فيها تتشال
    "sold": ["e123", ...],    # عربيات اتأكدنا إنها اتباعت (مهم لـ Encar لأن لستته مش كاملة)
    "cars": [{"id","b":"k"/"h","ko","fuel":"가솔린"/"가솔린+전기","year","km",
-             "usd" أو "krw","phone","url","photos":[روابط كاملة، 7 أو أكتر]}]}
+             "usd" أو "krw","phone","url","photos":[روابط كاملة، 7 أو أكتر، وبيتاخد منها لحد 15]}]}
 """
 import json, os, re, sys, io, datetime, collections, concurrent.futures, urllib.request
 
@@ -14,6 +14,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 DATA = REPO + "data_all.js"
 KB = REPO + "img/kb/"
 TARGET = 2100
+MAXP = 15  # أقصى عدد صور لكل عربية
 KRW = 1470
 SRCS = ["Encar", "Kcar", "Kia Certified", "Hyundai Certified", "Autobell Global"]
 PRE = {"E": "https://ci.encar.com/carpicture", "K": "https://cpo-cdn.kia.com/public/product/merchandising/",
@@ -128,11 +129,11 @@ while need > 0 and any(it.values()):
 jobs, built = [], []
 for S, c in order:
     hyb = c["fuel"] == "가솔린+전기"
-    if any("img.kcar.com" in u for u in c["photos"][:7]):
-        ph = [f"Lkb/{c['id']}_{n}.webp" for n in range(7)]
-        jobs += [(u, f"{KB}{c['id']}_{n}.webp") for n, u in enumerate(c["photos"][:7])]
+    if any("img.kcar.com" in u for u in c["photos"][:MAXP]):
+        ph = [f"Lkb/{c['id']}_{n}.webp" for n in range(len(c["photos"][:MAXP]))]
+        jobs += [(u, f"{KB}{c['id']}_{n}.webp") for n, u in enumerate(c["photos"][:MAXP])]
     else:
-        ph = [token(u) or "U" + u for u in c["photos"][:7]]
+        ph = [token(u) or "U" + u for u in c["photos"][:MAXP]]
     ar, en = names.get(c["ko"], (None, None))
     if not ar:
         bar, ben = ("كيا", "Kia") if c["b"] == "k" else ("هيونداي", "Hyundai")
@@ -141,7 +142,7 @@ for S, c in order:
         ar = f"{bar} {AR[c['base']]} {'هايبرد' if hyb else 'بنزين'} {trim}".strip()
         en = f"{ben} {EN[c['base']]} {'Hybrid' if hyb else 'Gasoline'} {trim}".strip()
     built.append([c["id"], S, c["b"], c["base"] + (" 하이브리드" if hyb else ""), ar, en, c["ko"], c["fuel"],
-                  int(c["year"]), int(c["km"]), c["usd"], phone(c.get("phone")), c["url"], ph, c["photos"][:7]])
+                  int(c["year"]), int(c["km"]), c["usd"], phone(c.get("phone")), c["url"], ph, c["photos"][:MAXP]])
 
 if not dry and jobs:
     os.makedirs(KB, exist_ok=True)
@@ -159,12 +160,12 @@ used = {x[4:] for r in rows for x in r[13] if x.startswith("Lkb/")}
 old = [f for f in os.listdir(KB) if f not in used] if os.path.isdir(KB) else []
 ids = [r[0] for r in rows]
 assert len(ids) == len(set(ids)), "duplicate ids"
-assert all(len(r[13]) == 7 for r in rows), "car without 7 photos"
+assert all(7 <= len(r[13]) <= MAXP for r in rows), "car with fewer than 7 or more than 15 photos"
 if not dry:
     for f in old: os.remove(KB + f)
     d["updated"] = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
     d["cars"] = rows
-    open(DATA, "w").write("// كل عربيات CarHub Korea (7 صور لكل عربية)\nwindow.CARHUB_ALL=" +
+    open(DATA, "w").write("// كل عربيات CarHub Korea (من 7 لحد 15 صورة لكل عربية)\nwindow.CARHUB_ALL=" +
                           json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print(json.dumps({"before": before, "after": len(rows), "removed": removed, "added": added, "price_updates": priced,
                   "photos_deleted": len(old), "per_source": collections.Counter(r[1] for r in rows), "dry": dry},
