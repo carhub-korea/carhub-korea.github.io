@@ -9,7 +9,7 @@
              "usd" أو "krw","phone","url","photos":[روابط كاملة، 7 أو أكتر (أول 15 بس)],
              "desc":{"col":لون,"cc":سي سي,"seat":مقاعد,"acc":حوادث أو null,"opt":[أسماء التجهيزات]} (اختياري)}]}
 عربية موجودة: لو جالها photos (7+) أو desc، بيتحدّثوا (الصور الجديدة بتتشيك الأول).
-صف السيارة: [id,src,b,model,ar,en,ko,fuel,year,km,usd,phone,url,[7..15 صورة],[لون,cc,مقاعد,"تجهيزات",حوادث]]
+صف السيارة: [id,src,b,model,ar,en,ko,fuel,year,km,usd,phone,url,[7..60 صورة],[لون,cc,مقاعد,"تجهيزات",حوادث]]
 """
 import json, os, re, sys, io, datetime, collections, concurrent.futures, urllib.request
 
@@ -255,7 +255,7 @@ used = {x[4:] for r in rows for x in r[13] if x.startswith("Lkb/")}
 old = [f for f in os.listdir(KB) if f not in used] if os.path.isdir(KB) else []
 ids = [r[0] for r in rows]
 assert len(ids) == len(set(ids)), "duplicate ids"
-assert all(7 <= len(r[13]) <= MAXP for r in rows), "car without 7..15 photos"
+assert all(7 <= len(r[13]) <= MAXP for r in rows), "car without 7..60 photos"
 if not dry:
     for f in old: os.remove(KB + f)
     d["updated"] = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
