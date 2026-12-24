@@ -16,7 +16,7 @@ import json, os, re, sys, io, datetime, collections, concurrent.futures, urllib.
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 DATA = REPO + "data_all.js"
 KB = REPO + "img/kb/"
-TARGET = 2100
+TARGET = 3000
 MAXP = 60
 KRW = 1470
 SRCS = ["Encar", "Kcar", "Kia Certified", "Hyundai Certified", "Autobell Global"]
